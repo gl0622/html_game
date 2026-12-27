@@ -1,0 +1,2450 @@
+{
+  "project": "《消失的第七天：沙漠中的失落文明》 (The Lost Seventh Day)",
+  "artStyle": "Stylized Cartoon 2D (hand-drawn dark outlines, exaggerated proportions, vibrant saturated colors, no embedded text)",
+  "generator": "PixelLab AI MCP",
+  "generatedAt": "2026-12-18T04:47:56.319Z",
+  "totalAssets": 84,
+  "countsByCategory": {
+    "background": 10,
+    "character": 24,
+    "inventory_item": 32,
+    "interactive_object": 16,
+    "ui_panel": 2
+  },
+  "assets": [
+    {
+      "key": "bg_desert_entrance",
+      "path": "assets/backgrounds/desert_entrance.png",
+      "category": "background",
+      "ownerId": "desert_entrance",
+      "name": "沙漠入口 — 被遺忘的旅人",
+      "width": 688,
+      "height": 384,
+      "bytes": 138132,
+      "transparentBackground": false,
+      "palette": [
+        "#E8A838",
+        "#D96B27",
+        "#A63A1E"
+      ],
+      "particleType": "sandstorm",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "金黃與赭紅色廣闊沙漠入口：左側有半埋沙中的木製商隊馬車與行李箱，中右側為立於沙丘上的古老沙岩碑石與乾枯水井，遠方地平線可見失落古城剪影。",
+      "visualTags": [
+        "desert",
+        "dune",
+        "caravan wagon",
+        "ancient stele",
+        "dry well",
+        "distant city",
+        "warm orange golden"
+      ],
+      "usage": "作為場景「沙漠入口 — 被遺忘的旅人」的 1600×900 畫布底圖渲染，並用於開場動畫過場畫面。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.desert_entrance.background",
+        "storyEvents.js:INTRO_SCENES[0]"
+      ]
+    },
+    {
+      "key": "bg_lost_city",
+      "path": "assets/backgrounds/lost_city.png",
+      "category": "background",
+      "ownerId": "lost_city",
+      "name": "失落的沙漠城市",
+      "width": 688,
+      "height": 384,
+      "bytes": 184312,
+      "transparentBackground": false,
+      "palette": [
+        "#D4B483",
+        "#C18C5D",
+        "#2A9D8F"
+      ],
+      "particleType": "flags_and_dust",
+      "styleAnchor": "self",
+      "visualDescription": "全遊戲場景風格基準圖：不規則傾斜的古代沙岩建築與拱門街道，左側為彩色條紋布幔露天市集攤位，中央廣場有大型乾涸石噴泉，右上方矗立巨型守護者雕像與青綠色釉磚裝飾。",
+      "visualTags": [
+        "ancient city",
+        "sandstone buildings",
+        "marketplace stalls",
+        "fountain",
+        "giant statue",
+        "turquoise accents",
+        "style anchor"
+      ],
+      "usage": "作為場景「失落的沙漠城市」的 1600×900 畫布底圖渲染，並用於開場動畫過場畫面。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.lost_city.background",
+        "storyEvents.js:INTRO_SCENES[1]"
+      ]
+    },
+    {
+      "key": "bg_seven_day_inn",
+      "path": "assets/backgrounds/seven_day_inn.png",
+      "category": "background",
+      "ownerId": "seven_day_inn",
+      "name": "七日旅館",
+      "width": 688,
+      "height": 384,
+      "bytes": 173827,
+      "transparentBackground": false,
+      "palette": [
+        "#C89B62",
+        "#8D5B34",
+        "#E9C46A"
+      ],
+      "particleType": "warm_dust",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "溫暖琥珀燈光照亮的古老沙岩旅館大廳：左側為弧形木質前台櫃檯，後方走廊連通七扇微歪的編號木門與餐廳隔間，中央牆面留有懸掛老式掛鐘位置。",
+      "visualTags": [
+        "desert inn",
+        "lobby",
+        "wooden reception desk",
+        "seven crooked doors",
+        "amber lantern light"
+      ],
+      "usage": "作為場景「七日旅館」的 1600×900 畫布底圖渲染。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.seven_day_inn.background"
+      ]
+    },
+    {
+      "key": "bg_oasis",
+      "path": "assets/backgrounds/oasis.png",
+      "category": "background",
+      "ownerId": "oasis",
+      "name": "沙漠綠洲",
+      "width": 688,
+      "height": 384,
+      "bytes": 224117,
+      "transparentBackground": false,
+      "palette": [
+        "#2A9D8F",
+        "#38B6A8",
+        "#4EA8DE"
+      ],
+      "particleType": "water_and_palms",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "翠綠與湖水藍主調的沙漠綠洲：中央與前景為清澈藍綠色地下水泉池，岸邊搖曳誇張卡通棕櫚樹與發光奇異植物，中右側跨越古代石拱橋，兩側有水車與石製水閘空間。",
+      "visualTags": [
+        "oasis",
+        "turquoise spring pool",
+        "palm trees",
+        "bioluminescent plants",
+        "stone arch bridge",
+        "water wheel"
+      ],
+      "usage": "作為場景「沙漠綠洲」的 1600×900 畫布底圖渲染。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.oasis.background"
+      ]
+    },
+    {
+      "key": "bg_underground_market",
+      "path": "assets/backgrounds/underground_market.png",
+      "category": "background",
+      "ownerId": "underground_market",
+      "name": "被埋藏的地下市場",
+      "width": 688,
+      "height": 384,
+      "bytes": 210016,
+      "transparentBackground": false,
+      "palette": [
+        "#1D2D50",
+        "#4A2C6D",
+        "#F4A261"
+      ],
+      "particleType": "torches",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "深藍與暗紫色地下穹頂交易大廳：石拱廊兩側燃燒暖金色火炬，搭著彩色布幔地下攤位，前景有地下水渠與古代祭壇石台。",
+      "visualTags": [
+        "underground market",
+        "vaulted stone arches",
+        "fabric tents",
+        "golden torches",
+        "water canal",
+        "indigo purple"
+      ],
+      "usage": "作為場景「被埋藏的地下市場」的 1600×900 畫布底圖渲染。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.underground_market.background"
+      ]
+    },
+    {
+      "key": "bg_pyramid",
+      "path": "assets/backgrounds/pyramid.png",
+      "category": "background",
+      "ownerId": "pyramid",
+      "name": "沙漠金字塔",
+      "width": 688,
+      "height": 384,
+      "bytes": 171469,
+      "transparentBackground": false,
+      "palette": [
+        "#D4A373",
+        "#9B2226",
+        "#E9C46A"
+      ],
+      "particleType": "sunbeams",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "沙金與暗紅主調的沙漠金字塔內部大廳：兩排刻有象形壁畫的斜切巨型石柱走廊，後方有動物雕像基座，中央為太陽盤祭壇並有上方投射的暖金光束。",
+      "visualTags": [
+        "pyramid interior",
+        "hieroglyphic pillars",
+        "animal pedestals",
+        "solar disc altar",
+        "sunbeams",
+        "crimson gold"
+      ],
+      "usage": "作為場景「沙漠金字塔」的 1600×900 畫布底圖渲染。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.pyramid.background"
+      ]
+    },
+    {
+      "key": "bg_ancient_library",
+      "path": "assets/backgrounds/ancient_library.png",
+      "category": "background",
+      "ownerId": "ancient_library",
+      "name": "失落的地下圖書館",
+      "width": 688,
+      "height": 384,
+      "bytes": 200431,
+      "transparentBackground": false,
+      "palette": [
+        "#1B264F",
+        "#5A3D8A",
+        "#4CC9F0"
+      ],
+      "particleType": "glowing_motes",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "深靛藍與紫色地下藏書室：左側聳立高大微歪的古代旋轉書架，右側石壁閃耀青藍色發光古代符文牆，中央為秘密檔案桌，空中飄浮光塵。",
+      "visualTags": [
+        "underground library",
+        "rotating bookshelves",
+        "glowing cyan rune wall",
+        "archive desk",
+        "indigo purple gold"
+      ],
+      "usage": "作為場景「失落的地下圖書館」的 1600×900 畫布底圖渲染。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.ancient_library.background"
+      ]
+    },
+    {
+      "key": "bg_observatory",
+      "path": "assets/backgrounds/observatory.png",
+      "category": "background",
+      "ownerId": "observatory",
+      "name": "沙漠中的失落天文台",
+      "width": 688,
+      "height": 384,
+      "bytes": 199011,
+      "transparentBackground": false,
+      "palette": [
+        "#0F172A",
+        "#38BDF8",
+        "#D97706"
+      ],
+      "particleType": "stars",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "深午夜藍星空穹頂下的露天觀星平台：右側架設指向星空的巨型古銅天文望遠鏡，中左側擺放旋轉青銅天文儀與星盤石台，天際點綴繁星與青色星軌。",
+      "visualTags": [
+        "observatory dome",
+        "bronze telescope",
+        "armillary sphere",
+        "starry night sky",
+        "midnight blue cyan"
+      ],
+      "usage": "作為場景「沙漠中的失落天文台」的 1600×900 畫布底圖渲染。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.observatory.background"
+      ]
+    },
+    {
+      "key": "bg_time_temple",
+      "path": "assets/backgrounds/time_temple.png",
+      "category": "background",
+      "ownerId": "time_temple",
+      "name": "時間核心神殿",
+      "width": 688,
+      "height": 384,
+      "bytes": 185645,
+      "transparentBackground": false,
+      "palette": [
+        "#312E81",
+        "#06B6D4",
+        "#F59E0B"
+      ],
+      "particleType": "time_rifts",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "藍紫、青色與耀金色交織的時間核心神殿：背景懸浮巨型咬合青銅齒輪與懸空石階、旋轉石橋，中央祭壇上方漂浮紫色與青色時空裂縫電弧。",
+      "visualTags": [
+        "time temple",
+        "giant bronze gears",
+        "floating stairs",
+        "time rifts",
+        "control altar",
+        "indigo cyan gold"
+      ],
+      "usage": "作為場景「時間核心神殿」的 1600×900 畫布底圖渲染，並用於開場動畫過場畫面。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.time_temple.background",
+        "storyEvents.js:INTRO_SCENES[2]"
+      ]
+    },
+    {
+      "key": "bg_final_day",
+      "path": "assets/backgrounds/final_day.png",
+      "category": "background",
+      "ownerId": "final_day",
+      "name": "第七天 — 消失的真相",
+      "width": 688,
+      "height": 384,
+      "bytes": 206904,
+      "transparentBackground": false,
+      "palette": [
+        "#F59E0B",
+        "#FDE68A",
+        "#06B6D4"
+      ],
+      "particleType": "golden_rewind",
+      "styleAnchor": "assets/backgrounds/lost_city.png",
+      "visualDescription": "璀璨金色天空下完整恢復繁榮的古代城市全景：建築完好閃耀金光，逆重力漂浮的金色沙粒與時空裂縫環繞，高空懸浮巨型發光金色七日時間沙漏。",
+      "visualTags": [
+        "restored city",
+        "golden sky",
+        "floating sand particles",
+        "giant golden hourglass",
+        "time rifts"
+      ],
+      "usage": "作為場景「第七天 — 消失的真相」的 1600×900 畫布底圖渲染，並用於開場動畫過場畫面。",
+      "codeRefs": [
+        "src/data/scenes.js:SCENES.final_day.background",
+        "storyEvents.js:INTRO_SCENES[3]",
+        "storyEvents.js:INTRO_SCENES[4]"
+      ]
+    },
+    {
+      "key": "char_alex_idle",
+      "path": "assets/characters/alex/idle.png",
+      "category": "character",
+      "ownerId": "alex",
+      "emotion": "idle",
+      "name": "亞歷克斯 (idle)",
+      "width": 128,
+      "height": 192,
+      "bytes": 12266,
+      "transparentBackground": true,
+      "styleAnchor": "self",
+      "visualDescription": "亞歷克斯（主角，年輕考古學家）：風格基準角色，略大頭部比例、誇張大鼻子、微亂棕色短髮、卡其色沙漠探險背心與工具腰帶、探險背包，3/4 正面立繪。 表情動作：自然站立基準姿勢，神情平靜專注。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "alex",
+        "idle",
+        "transparent"
+      ],
+      "usage": "人物基準立繪；對話框立繪與場景內呼吸動畫（主角對話框左側固定顯示）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode",
+        "src/scenes/SceneBase.js:render",
+        "src/ui/JournalUI.js:render"
+      ]
+    },
+    {
+      "key": "char_alex_talking",
+      "path": "assets/characters/alex/talking.png",
+      "category": "character",
+      "ownerId": "alex",
+      "emotion": "talking",
+      "name": "亞歷克斯 (talking)",
+      "width": 128,
+      "height": 192,
+      "bytes": 10756,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "亞歷克斯（主角，年輕考古學家）：風格基準角色，略大頭部比例、誇張大鼻子、微亂棕色短髮、卡其色沙漠探險背心與工具腰帶、探險背包，3/4 正面立繪。 表情動作：開口說話並帶有配合交談的手勢動作。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "alex",
+        "talking",
+        "transparent"
+      ],
+      "usage": "人物「talking」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_alex_surprised",
+      "path": "assets/characters/alex/surprised.png",
+      "category": "character",
+      "ownerId": "alex",
+      "emotion": "surprised",
+      "name": "亞歷克斯 (surprised)",
+      "width": 128,
+      "height": 192,
+      "bytes": 8341,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "亞歷克斯（主角，年輕考古學家）：風格基準角色，略大頭部比例、誇張大鼻子、微亂棕色短髮、卡其色沙漠探險背心與工具腰帶、探險背包，3/4 正面立繪。 表情動作：雙眼圓睜、挑眉張口的驚訝神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "alex",
+        "surprised",
+        "transparent"
+      ],
+      "usage": "人物「surprised」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_alex_angry",
+      "path": "assets/characters/alex/angry.png",
+      "category": "character",
+      "ownerId": "alex",
+      "emotion": "angry",
+      "name": "亞歷克斯 (angry)",
+      "width": 128,
+      "height": 192,
+      "bytes": 8893,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "亞歷克斯（主角，年輕考古學家）：風格基準角色，略大頭部比例、誇張大鼻子、微亂棕色短髮、卡其色沙漠探險背心與工具腰帶、探險背包，3/4 正面立繪。 表情動作：眉頭深鎖緊皺、嘴角下撇的嚴肅或憤怒神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "alex",
+        "angry",
+        "transparent"
+      ],
+      "usage": "人物「angry」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_alex_sad",
+      "path": "assets/characters/alex/sad.png",
+      "category": "character",
+      "ownerId": "alex",
+      "emotion": "sad",
+      "name": "亞歷克斯 (sad)",
+      "width": 128,
+      "height": 192,
+      "bytes": 9402,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "亞歷克斯（主角，年輕考古學家）：風格基準角色，略大頭部比例、誇張大鼻子、微亂棕色短髮、卡其色沙漠探險背心與工具腰帶、探險背包，3/4 正面立繪。 表情動作：眼瞼低垂、流露憂慮或哀傷感傷的表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "alex",
+        "sad",
+        "transparent"
+      ],
+      "usage": "人物「sad」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_alex_happy",
+      "path": "assets/characters/alex/happy.png",
+      "category": "character",
+      "ownerId": "alex",
+      "emotion": "happy",
+      "name": "亞歷克斯 (happy)",
+      "width": 128,
+      "height": 192,
+      "bytes": 10145,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "亞歷克斯（主角，年輕考古學家）：風格基準角色，略大頭部比例、誇張大鼻子、微亂棕色短髮、卡其色沙漠探險背心與工具腰帶、探險背包，3/4 正面立繪。 表情動作：眼睛彎起、露出燦爛笑容的開心喜悅表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "alex",
+        "happy",
+        "transparent"
+      ],
+      "usage": "人物「happy」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_hassan_idle",
+      "path": "assets/characters/hassan/idle.png",
+      "category": "character",
+      "ownerId": "hassan",
+      "emotion": "idle",
+      "name": "哈桑 (idle)",
+      "width": 128,
+      "height": 192,
+      "bytes": 17487,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "哈桑（神秘古代商人）：誇張大鼻子、寬大彩色條紋頭巾、向上捲曲濃密鬍鬚、多層次彩色商人長袍與腰巾，3/4 正面立繪。 表情動作：自然站立基準姿勢，神情平靜專注。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "hassan",
+        "idle",
+        "transparent"
+      ],
+      "usage": "人物基準立繪；對話框立繪與場景內呼吸動畫（在場時渲染於場景畫布）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode",
+        "src/scenes/SceneBase.js:render",
+        "src/ui/JournalUI.js:render"
+      ]
+    },
+    {
+      "key": "char_hassan_talking",
+      "path": "assets/characters/hassan/talking.png",
+      "category": "character",
+      "ownerId": "hassan",
+      "emotion": "talking",
+      "name": "哈桑 (talking)",
+      "width": 128,
+      "height": 192,
+      "bytes": 11773,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "哈桑（神秘古代商人）：誇張大鼻子、寬大彩色條紋頭巾、向上捲曲濃密鬍鬚、多層次彩色商人長袍與腰巾，3/4 正面立繪。 表情動作：開口說話並帶有配合交談的手勢動作。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "hassan",
+        "talking",
+        "transparent"
+      ],
+      "usage": "人物「talking」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_hassan_surprised",
+      "path": "assets/characters/hassan/surprised.png",
+      "category": "character",
+      "ownerId": "hassan",
+      "emotion": "surprised",
+      "name": "哈桑 (surprised)",
+      "width": 128,
+      "height": 192,
+      "bytes": 10505,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "哈桑（神秘古代商人）：誇張大鼻子、寬大彩色條紋頭巾、向上捲曲濃密鬍鬚、多層次彩色商人長袍與腰巾，3/4 正面立繪。 表情動作：雙眼圓睜、挑眉張口的驚訝神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "hassan",
+        "surprised",
+        "transparent"
+      ],
+      "usage": "人物「surprised」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_hassan_angry",
+      "path": "assets/characters/hassan/angry.png",
+      "category": "character",
+      "ownerId": "hassan",
+      "emotion": "angry",
+      "name": "哈桑 (angry)",
+      "width": 128,
+      "height": 192,
+      "bytes": 9905,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "哈桑（神秘古代商人）：誇張大鼻子、寬大彩色條紋頭巾、向上捲曲濃密鬍鬚、多層次彩色商人長袍與腰巾，3/4 正面立繪。 表情動作：眉頭深鎖緊皺、嘴角下撇的嚴肅或憤怒神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "hassan",
+        "angry",
+        "transparent"
+      ],
+      "usage": "人物「angry」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_hassan_sad",
+      "path": "assets/characters/hassan/sad.png",
+      "category": "character",
+      "ownerId": "hassan",
+      "emotion": "sad",
+      "name": "哈桑 (sad)",
+      "width": 128,
+      "height": 192,
+      "bytes": 12507,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "哈桑（神秘古代商人）：誇張大鼻子、寬大彩色條紋頭巾、向上捲曲濃密鬍鬚、多層次彩色商人長袍與腰巾，3/4 正面立繪。 表情動作：眼瞼低垂、流露憂慮或哀傷感傷的表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "hassan",
+        "sad",
+        "transparent"
+      ],
+      "usage": "人物「sad」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_hassan_happy",
+      "path": "assets/characters/hassan/happy.png",
+      "category": "character",
+      "ownerId": "hassan",
+      "emotion": "happy",
+      "name": "哈桑 (happy)",
+      "width": 128,
+      "height": 192,
+      "bytes": 11637,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "哈桑（神秘古代商人）：誇張大鼻子、寬大彩色條紋頭巾、向上捲曲濃密鬍鬚、多層次彩色商人長袍與腰巾，3/4 正面立繪。 表情動作：眼睛彎起、露出燦爛笑容的開心喜悅表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "hassan",
+        "happy",
+        "transparent"
+      ],
+      "usage": "人物「happy」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_mira_idle",
+      "path": "assets/characters/mira/idle.png",
+      "category": "character",
+      "ownerId": "mira",
+      "emotion": "idle",
+      "name": "米拉 (idle)",
+      "width": 128,
+      "height": 192,
+      "bytes": 15040,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "米拉（地下圖書館管理員）：鼻樑架超大圓框眼鏡、深藍金邊學者長袍、手中抱持發光古代卷軸，3/4 正面立繪。 表情動作：自然站立基準姿勢，神情平靜專注。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "mira",
+        "idle",
+        "transparent"
+      ],
+      "usage": "人物基準立繪；對話框立繪與場景內呼吸動畫（在場時渲染於場景畫布）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode",
+        "src/scenes/SceneBase.js:render",
+        "src/ui/JournalUI.js:render"
+      ]
+    },
+    {
+      "key": "char_mira_talking",
+      "path": "assets/characters/mira/talking.png",
+      "category": "character",
+      "ownerId": "mira",
+      "emotion": "talking",
+      "name": "米拉 (talking)",
+      "width": 128,
+      "height": 192,
+      "bytes": 8766,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "米拉（地下圖書館管理員）：鼻樑架超大圓框眼鏡、深藍金邊學者長袍、手中抱持發光古代卷軸，3/4 正面立繪。 表情動作：開口說話並帶有配合交談的手勢動作。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "mira",
+        "talking",
+        "transparent"
+      ],
+      "usage": "人物「talking」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_mira_surprised",
+      "path": "assets/characters/mira/surprised.png",
+      "category": "character",
+      "ownerId": "mira",
+      "emotion": "surprised",
+      "name": "米拉 (surprised)",
+      "width": 128,
+      "height": 192,
+      "bytes": 8289,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "米拉（地下圖書館管理員）：鼻樑架超大圓框眼鏡、深藍金邊學者長袍、手中抱持發光古代卷軸，3/4 正面立繪。 表情動作：雙眼圓睜、挑眉張口的驚訝神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "mira",
+        "surprised",
+        "transparent"
+      ],
+      "usage": "人物「surprised」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_mira_angry",
+      "path": "assets/characters/mira/angry.png",
+      "category": "character",
+      "ownerId": "mira",
+      "emotion": "angry",
+      "name": "米拉 (angry)",
+      "width": 128,
+      "height": 192,
+      "bytes": 11365,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "米拉（地下圖書館管理員）：鼻樑架超大圓框眼鏡、深藍金邊學者長袍、手中抱持發光古代卷軸，3/4 正面立繪。 表情動作：眉頭深鎖緊皺、嘴角下撇的嚴肅或憤怒神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "mira",
+        "angry",
+        "transparent"
+      ],
+      "usage": "人物「angry」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_mira_sad",
+      "path": "assets/characters/mira/sad.png",
+      "category": "character",
+      "ownerId": "mira",
+      "emotion": "sad",
+      "name": "米拉 (sad)",
+      "width": 128,
+      "height": 192,
+      "bytes": 9233,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "米拉（地下圖書館管理員）：鼻樑架超大圓框眼鏡、深藍金邊學者長袍、手中抱持發光古代卷軸，3/4 正面立繪。 表情動作：眼瞼低垂、流露憂慮或哀傷感傷的表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "mira",
+        "sad",
+        "transparent"
+      ],
+      "usage": "人物「sad」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_mira_happy",
+      "path": "assets/characters/mira/happy.png",
+      "category": "character",
+      "ownerId": "mira",
+      "emotion": "happy",
+      "name": "米拉 (happy)",
+      "width": 128,
+      "height": 192,
+      "bytes": 7390,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "米拉（地下圖書館管理員）：鼻樑架超大圓框眼鏡、深藍金邊學者長袍、手中抱持發光古代卷軸，3/4 正面立繪。 表情動作：眼睛彎起、露出燦爛笑容的開心喜悅表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "mira",
+        "happy",
+        "transparent"
+      ],
+      "usage": "人物「happy」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_amon_idle",
+      "path": "assets/characters/amon/idle.png",
+      "category": "character",
+      "ownerId": "amon",
+      "emotion": "idle",
+      "name": "阿蒙 (idle)",
+      "width": 128,
+      "height": 192,
+      "bytes": 19587,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "阿蒙（失落文明最後領袖）：巨大華麗金色王室頭飾、誇張威嚴雙眼、青綠與黃金紋飾古代帝王長袍，3/4 正面立繪。 表情動作：自然站立基準姿勢，神情平靜專注。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "amon",
+        "idle",
+        "transparent"
+      ],
+      "usage": "人物基準立繪；對話框立繪與場景內呼吸動畫（在場時渲染於場景畫布）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode",
+        "src/scenes/SceneBase.js:render",
+        "src/ui/JournalUI.js:render"
+      ]
+    },
+    {
+      "key": "char_amon_talking",
+      "path": "assets/characters/amon/talking.png",
+      "category": "character",
+      "ownerId": "amon",
+      "emotion": "talking",
+      "name": "阿蒙 (talking)",
+      "width": 128,
+      "height": 192,
+      "bytes": 13910,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "阿蒙（失落文明最後領袖）：巨大華麗金色王室頭飾、誇張威嚴雙眼、青綠與黃金紋飾古代帝王長袍，3/4 正面立繪。 表情動作：開口說話並帶有配合交談的手勢動作。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "amon",
+        "talking",
+        "transparent"
+      ],
+      "usage": "人物「talking」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_amon_surprised",
+      "path": "assets/characters/amon/surprised.png",
+      "category": "character",
+      "ownerId": "amon",
+      "emotion": "surprised",
+      "name": "阿蒙 (surprised)",
+      "width": 128,
+      "height": 192,
+      "bytes": 14391,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "阿蒙（失落文明最後領袖）：巨大華麗金色王室頭飾、誇張威嚴雙眼、青綠與黃金紋飾古代帝王長袍，3/4 正面立繪。 表情動作：雙眼圓睜、挑眉張口的驚訝神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "amon",
+        "surprised",
+        "transparent"
+      ],
+      "usage": "人物「surprised」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_amon_angry",
+      "path": "assets/characters/amon/angry.png",
+      "category": "character",
+      "ownerId": "amon",
+      "emotion": "angry",
+      "name": "阿蒙 (angry)",
+      "width": 128,
+      "height": 192,
+      "bytes": 13015,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "阿蒙（失落文明最後領袖）：巨大華麗金色王室頭飾、誇張威嚴雙眼、青綠與黃金紋飾古代帝王長袍，3/4 正面立繪。 表情動作：眉頭深鎖緊皺、嘴角下撇的嚴肅或憤怒神情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "amon",
+        "angry",
+        "transparent"
+      ],
+      "usage": "人物「angry」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_amon_sad",
+      "path": "assets/characters/amon/sad.png",
+      "category": "character",
+      "ownerId": "amon",
+      "emotion": "sad",
+      "name": "阿蒙 (sad)",
+      "width": 128,
+      "height": 192,
+      "bytes": 14052,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "阿蒙（失落文明最後領袖）：巨大華麗金色王室頭飾、誇張威嚴雙眼、青綠與黃金紋飾古代帝王長袍，3/4 正面立繪。 表情動作：眼瞼低垂、流露憂慮或哀傷感傷的表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "amon",
+        "sad",
+        "transparent"
+      ],
+      "usage": "人物「sad」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "char_amon_happy",
+      "path": "assets/characters/amon/happy.png",
+      "category": "character",
+      "ownerId": "amon",
+      "emotion": "happy",
+      "name": "阿蒙 (happy)",
+      "width": 128,
+      "height": 192,
+      "bytes": 15806,
+      "transparentBackground": true,
+      "styleAnchor": "assets/characters/alex/idle.png",
+      "visualDescription": "阿蒙（失落文明最後領袖）：巨大華麗金色王室頭飾、誇張威嚴雙眼、青綠與黃金紋飾古代帝王長袍，3/4 正面立繪。 表情動作：眼睛彎起、露出燦爛笑容的開心喜悅表情。",
+      "visualTags": [
+        "character",
+        "stylized cartoon 2d",
+        "amon",
+        "happy",
+        "transparent"
+      ],
+      "usage": "人物「happy」對話表情切換（DialogueUI 右側角色立繪）。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets",
+        "src/ui/DialogueUI.js:_renderNode"
+      ]
+    },
+    {
+      "key": "item_broken_compass",
+      "path": "assets/objects/inventory/broken_compass.png",
+      "category": "inventory_item",
+      "ownerId": "broken_compass",
+      "name": "破損的指南針",
+      "width": 64,
+      "height": 64,
+      "bytes": 4822,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": false,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_compass"
+      ],
+      "visualDescription": "外殼受損、玻璃帶有裂痕且缺乏指針與軸心的舊黃銅指南針。（遊戲內敘述：商隊留下的黃銅指南針，指針與中心軸心都遺失了，玻璃殼也有些許裂痕。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "broken compass"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.broken_compass.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_magnetic_needle",
+      "path": "assets/objects/inventory/magnetic_needle.png",
+      "category": "inventory_item",
+      "ownerId": "magnetic_needle",
+      "name": "藍光磁針",
+      "width": 64,
+      "height": 64,
+      "bytes": 801,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": false,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_compass"
+      ],
+      "visualDescription": "尖端散發冰藍色魔法微光的細長菱形古代磁針。（遊戲內敘述：閃爍微弱青光的古代磁石指針，似乎是古代沙漠導航儀器的零件。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "magnetic needle"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.magnetic_needle.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_brass_pivot",
+      "path": "assets/objects/inventory/brass_pivot.png",
+      "category": "inventory_item",
+      "ownerId": "brass_pivot",
+      "name": "黃銅中心軸",
+      "width": 64,
+      "height": 64,
+      "bytes": 2254,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": false,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_compass"
+      ],
+      "visualDescription": "精工車製的金色小型黃銅軸針與中心樞紐零件。（遊戲內敘述：做工極為精細的黃銅軸針，正好可以固定羅盤指針。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "brass pivot"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.brass_pivot.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_repaired_compass",
+      "path": "assets/objects/inventory/repaired_compass.png",
+      "category": "inventory_item",
+      "ownerId": "repaired_compass",
+      "name": "修復的古代指南針",
+      "width": 64,
+      "height": 64,
+      "bytes": 4723,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_compass"
+      ],
+      "visualDescription": "完好如新、指針發出金藍光芒並穩指前方的古代羅盤。（遊戲內敘述：指針穩定地指向北方古城方向，散發柔和的金色光芒。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "repaired compass"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.repaired_compass.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_caravan_rope",
+      "path": "assets/objects/inventory/caravan_rope.png",
+      "category": "inventory_item",
+      "ownerId": "caravan_rope",
+      "name": "商隊麻繩與鐵鉤",
+      "width": 64,
+      "height": 64,
+      "bytes": 4517,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": false,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "盤捲紮實的粗麻繩，末端繫著堅固鐵質抓鉤。（遊戲內敘述：堅固的沙漠麻繩，末端綁著一個鐵鉤，適合用來打撈深處的物品。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "caravan rope"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.caravan_rope.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_ancient_coin",
+      "path": "assets/objects/inventory/ancient_coin.png",
+      "category": "inventory_item",
+      "ownerId": "ancient_coin",
+      "name": "古代太陽金幣",
+      "width": 64,
+      "height": 64,
+      "bytes": 4253,
+      "transparentBackground": true,
+      "questItem": false,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "印有七道光芒太陽圖騰的厚實古代黃金硬幣。（遊戲內敘述：印有七道光芒太陽圖騰的金幣，可在神秘商人哈桑的攤位交易。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "ancient coin"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.ancient_coin.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_fountain_gear",
+      "path": "assets/objects/inventory/fountain_gear.png",
+      "category": "inventory_item",
+      "ownerId": "fountain_gear",
+      "name": "噴泉青銅齒輪",
+      "width": 64,
+      "height": 64,
+      "bytes": 4937,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "帶青銅氧化紋路的大型精密機械齒輪。（遊戲內敘述：從乾枯水井打撈上來的精密青銅齒輪，上面刻有古城水系標記。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "fountain gear"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.fountain_gear.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_inn_master_key",
+      "path": "assets/objects/inventory/inn_master_key.png",
+      "category": "inventory_item",
+      "ownerId": "inn_master_key",
+      "name": "七日旅館萬能鑰匙",
+      "width": 64,
+      "height": 64,
+      "bytes": 2534,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "附雕花柄部的復古黃銅旅館萬能鑰匙。（遊戲內敘述：掛著「VII」字樣銅牌的黃銅鑰匙，可以開啟旅館內的儲藏室與客房。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "inn master key"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.inn_master_key.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_sluice_wrench",
+      "path": "assets/objects/inventory/sluice_wrench.png",
+      "category": "inventory_item",
+      "ownerId": "sluice_wrench",
+      "name": "石製水閘扳手",
+      "width": 64,
+      "height": 64,
+      "bytes": 2773,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "厚重青銅打造的古代水利閘門雙頭扳手。（遊戲內敘述：沉重的青銅扳手，專為轉動綠洲古老灌溉水閘而設計。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "sluice wrench"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.sluice_wrench.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_city_emblem",
+      "path": "assets/objects/inventory/city_emblem.png",
+      "category": "inventory_item",
+      "ownerId": "city_emblem",
+      "name": "失落城市徽章",
+      "width": 64,
+      "height": 64,
+      "bytes": 5656,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "青綠松石與黃金鑲嵌的圓形古代城市徽章獎牌。（遊戲內敘述：青綠色與黃金鑲嵌的圓盤徽章，代表著進入地下市場的通行資格。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "city emblem"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.city_emblem.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_room4_key",
+      "path": "assets/objects/inventory/room4_key.png",
+      "category": "inventory_item",
+      "ownerId": "room4_key",
+      "name": "四號房黃銅鑰匙",
+      "width": 64,
+      "height": 64,
+      "bytes": 3047,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "繫有號碼吊牌的黃銅客房鑰匙。（遊戲內敘述：七日旅館四號房的鑰匙，據說房客在第六天留下了一枚記憶水晶。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "room4 key"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.room4_key.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_market_token",
+      "path": "assets/objects/inventory/market_token.png",
+      "category": "inventory_item",
+      "ownerId": "market_token",
+      "name": "地下市場通行代幣",
+      "width": 64,
+      "height": 64,
+      "bytes": 2720,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "深紫色雕刻天秤紋飾的地下市場石質通行代幣。（遊戲內敘述：刻有天秤圖案的紫色石幣，是地下交易大廳的古代憑證。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "market token"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.market_token.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_ancient_lamp",
+      "path": "assets/objects/inventory/ancient_lamp.png",
+      "category": "inventory_item",
+      "ownerId": "ancient_lamp",
+      "name": "幽藍古代油燈",
+      "width": 64,
+      "height": 64,
+      "bytes": 2569,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "華麗黃銅神燈造型提燈，燈口燃著不會熄滅的幽藍色火焰。（遊戲內敘述：燃燒著不會熄滅的藍色冷焰，光線能照出羊皮紙上的隱形墨水。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "ancient lamp"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.ancient_lamp.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_glowing_seeds",
+      "path": "assets/objects/inventory/glowing_seeds.png",
+      "category": "inventory_item",
+      "ownerId": "glowing_seeds",
+      "name": "發光綠洲種子",
+      "width": 64,
+      "height": 64,
+      "bytes": 2861,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": false,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "敞開小布袋裝著數顆散發螢光青綠光的植物種子。（遊戲內敘述：會依照日夜節奏發光的奇異植物種子，需要依照生長階段依序種植。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "glowing seeds"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.glowing_seeds.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_aqua_crystal",
+      "path": "assets/objects/inventory/aqua_crystal.png",
+      "category": "inventory_item",
+      "ownerId": "aqua_crystal",
+      "name": "水光結晶",
+      "width": 64,
+      "height": 64,
+      "bytes": 2234,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_aqua_star"
+      ],
+      "visualDescription": "淚滴狀透明水藍晶體，內部流動著柔和波光。（遊戲內敘述：從綠洲泉水深處取得的水滴形晶體，內部流動著不同時間點的泉水。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "aqua crystal"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.aqua_crystal.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_sun_lens",
+      "path": "assets/objects/inventory/sun_lens.png",
+      "category": "inventory_item",
+      "ownerId": "sun_lens",
+      "name": "太陽聚光透鏡",
+      "width": 64,
+      "height": 64,
+      "bytes": 3095,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "金邊雕花圓框嵌著透亮琥珀金聚光凸透鏡。（遊戲內敘述：研磨極為完美的金色水晶透鏡，能將微弱的沙漠日光聚焦成光束。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "sun lens"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.sun_lens.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_time_crystal_shard",
+      "path": "assets/objects/inventory/time_crystal_shard.png",
+      "category": "inventory_item",
+      "ownerId": "time_crystal_shard",
+      "name": "時間水晶碎片",
+      "width": 64,
+      "height": 64,
+      "bytes": 1819,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_time_core_key"
+      ],
+      "visualDescription": "尖銳多面體的發光紫色時間水晶碎片。（遊戲內敘述：地下市場曾用來保存記憶的紫色水晶碎片，摸起來有微弱的心跳感。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "time crystal shard"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.time_crystal_shard.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_scarab_key",
+      "path": "assets/objects/inventory/scarab_key.png",
+      "category": "inventory_item",
+      "ownerId": "scarab_key",
+      "name": "聖甲蟲金鑰",
+      "width": 64,
+      "height": 64,
+      "bytes": 2820,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "黃金打造並鑲嵌藍寶石背甲的古埃及聖甲蟲造型鑰匙。（遊戲內敘述：金字塔祭壇授予的黃金聖甲蟲鑰匙，是開啟金字塔核心機關的憑證。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "scarab key"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.scarab_key.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_library_seal",
+      "path": "assets/objects/inventory/library_seal.png",
+      "category": "inventory_item",
+      "ownerId": "library_seal",
+      "name": "圖書館青銅印章",
+      "width": 64,
+      "height": 64,
+      "bytes": 2617,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "青綠玉石印面搭配青銅握柄的圖書館官印。（遊戲內敘述：刻有米拉徽記的青綠色印章，可開啟地下圖書館的旋轉書架。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "library seal"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.library_seal.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_astrolabe_needle",
+      "path": "assets/objects/inventory/astrolabe_needle.png",
+      "category": "inventory_item",
+      "ownerId": "astrolabe_needle",
+      "name": "星盤黃銅指針",
+      "width": 64,
+      "height": 64,
+      "bytes": 4721,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "雙端尖銳並刻有天文刻度的華麗黃銅星盤指針。（遊戲內敘述：從圖書館秘密檔案室找到的精密天文儀指針。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "astrolabe needle"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.astrolabe_needle.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_ancient_time_key",
+      "path": "assets/objects/inventory/ancient_time_key.png",
+      "category": "inventory_item",
+      "ownerId": "ancient_time_key",
+      "name": "古代時間鑰匙",
+      "width": 64,
+      "height": 64,
+      "bytes": 3157,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_time_core_key"
+      ],
+      "visualDescription": "頂端雕成微型沙漏造型的青銅古代時間鑰匙。（遊戲內敘述：雕有沙漏紋飾的青銅鑰匙，但缺乏能量核心，無法直接開啟時間核心。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "ancient time key"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.ancient_time_key.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_time_core_key",
+      "path": "assets/objects/inventory/time_core_key.png",
+      "category": "inventory_item",
+      "ownerId": "time_core_key",
+      "name": "時間核心鑰匙",
+      "width": 64,
+      "height": 64,
+      "bytes": 3133,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_time_core_key"
+      ],
+      "visualDescription": "綻放耀眼藍金能量光環的完全體時間核心鑰匙。（遊戲內敘述：結合了古代時間鑰匙與時間水晶碎片的完全體鑰匙，散發耀眼藍金光芒！）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "time core key"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.time_core_key.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_star_crystal",
+      "path": "assets/objects/inventory/star_crystal.png",
+      "category": "inventory_item",
+      "ownerId": "star_crystal",
+      "name": "第七星辰水晶",
+      "width": 64,
+      "height": 64,
+      "bytes": 3076,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": true,
+      "memoryKey": null,
+      "recipesInvolved": [
+        "recipe_aqua_star"
+      ],
+      "visualDescription": "七角星形的亮青色魔法結晶，中心閃耀星芒。（遊戲內敘述：天文台觀測第七天星象時凝結的七角形青光水晶。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "star crystal"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.star_crystal.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_1",
+      "path": "assets/objects/inventory/memory_crystal_1.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_1",
+      "name": "記憶水晶 I（旅人的選擇）",
+      "width": 64,
+      "height": 64,
+      "bytes": 3384,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_1",
+      "recipesInvolved": [],
+      "visualDescription": "散發暖琥珀橘金色光芒的多稜第一日記憶水晶。（遊戲內敘述：記錄著第一天抵達沙漠的記憶碎片，隱約聽見阿蒙的聲音在呼喚。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 1"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_1.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_2",
+      "path": "assets/objects/inventory/memory_crystal_2.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_2",
+      "name": "記憶水晶 II（市集的誓言）",
+      "width": 64,
+      "height": 64,
+      "bytes": 3328,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_2",
+      "recipesInvolved": [],
+      "visualDescription": "散發明亮琥珀金光的雙尖第二日記憶水晶。（遊戲內敘述：記錄著第二天古城廣場上的熱鬧景象， residents 曾與你並肩作戰。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 2"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_2.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_3",
+      "path": "assets/objects/inventory/memory_crystal_3.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_3",
+      "name": "記憶水晶 III（七號房的房客）",
+      "width": 64,
+      "height": 64,
+      "bytes": 2789,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_3",
+      "recipesInvolved": [],
+      "visualDescription": "冰青藍色通透稜柱形第三日記憶水晶。（遊戲內敘述：記錄著第三天旅館房客的真實身分：那七個房客全都是不同時間線的你自己。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 3"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_3.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_4",
+      "path": "assets/objects/inventory/memory_crystal_4.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_4",
+      "name": "記憶水晶 IV（逆流之泉）",
+      "width": 64,
+      "height": 64,
+      "bytes": 2219,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_4",
+      "recipesInvolved": [
+        "recipe_aqua_star"
+      ],
+      "visualDescription": "翠綠寶石色調發光第四日記憶水晶。（遊戲內敘述：記錄著第四天綠洲的真相：時間水源其實是整個文明維繫生命的最後一道防線。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 4"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_4.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_5",
+      "path": "assets/objects/inventory/memory_crystal_5.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_5",
+      "name": "記憶水晶 V（記憶交易）",
+      "width": 64,
+      "height": 64,
+      "bytes": 2466,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_5",
+      "recipesInvolved": [],
+      "visualDescription": "夢幻紫羅蘭色透亮第五日記憶水晶。（遊戲內敘述：記錄著第五天人們為了逃避遺忘，將回憶封存進水晶的無奈決斷。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 5"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_5.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_6",
+      "path": "assets/objects/inventory/memory_crystal_6.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_6",
+      "name": "記憶水晶 VI（時間實驗）",
+      "width": 64,
+      "height": 64,
+      "bytes": 2010,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_6",
+      "recipesInvolved": [],
+      "visualDescription": "深緋紅色熾熱微光第六日記憶水晶。（遊戲內敘述：記錄著第六天金字塔與圖書館的真相：你曾是協助阿蒙啟動時間實驗的學者！）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 6"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_6.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_memory_crystal_7",
+      "path": "assets/objects/inventory/memory_crystal_7.png",
+      "category": "inventory_item",
+      "ownerId": "memory_crystal_7",
+      "name": "記憶水晶 VII（最後的承諾）",
+      "width": 64,
+      "height": 64,
+      "bytes": 2696,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": "memory_7",
+      "recipesInvolved": [],
+      "visualDescription": "耀眼純金且帶神聖光暈的第七日核心記憶水晶。（遊戲內敘述：第七塊核心記憶碎片，承載著破解七日循環、保留眾人記憶的唯一關鍵。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "memory crystal 7"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.memory_crystal_7.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_archeologist_diary",
+      "path": "assets/objects/inventory/archeologist_diary.png",
+      "category": "inventory_item",
+      "ownerId": "archeologist_diary",
+      "name": "亞歷克斯的考古日記",
+      "width": 64,
+      "height": 64,
+      "bytes": 3916,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "棕色皮革精裝考古田野筆記本，書背與頁邊微舊。（遊戲內敘述：寫著「如果你收到這封信，請不要相信第七天」的神秘筆記本，筆跡竟與你完全相同。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "archeologist diary"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.archeologist_diary.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "item_torn_map",
+      "path": "assets/objects/inventory/torn_map.png",
+      "category": "inventory_item",
+      "ownerId": "torn_map",
+      "name": "破損的星象地圖",
+      "width": 64,
+      "height": 64,
+      "bytes": 3778,
+      "transparentBackground": true,
+      "questItem": true,
+      "persistentAcrossLoops": true,
+      "consumable": false,
+      "memoryKey": null,
+      "recipesInvolved": [],
+      "visualDescription": "邊緣撕裂殘缺的泛黃古老羊皮星象地圖卷軸。（遊戲內敘述：殘缺不全的古老羊皮地圖，似乎需要特殊光源或星象對照才能看清隱藏座標。）",
+      "visualTags": [
+        "inventory icon",
+        "64x64",
+        "transparent",
+        "torn map"
+      ],
+      "usage": "顯示於底部羊皮紙背包格（44×44）、道具詳細說明視窗（80×80）與拾取飛入背包特效。",
+      "codeRefs": [
+        "src/data/items.js:ITEMS.torn_map.icon",
+        "src/ui/InventoryUI.js",
+        "src/core/Game.js"
+      ]
+    },
+    {
+      "key": "obj_caravan_luggage",
+      "path": "assets/objects/interactive/caravan_chest.png",
+      "category": "interactive_object",
+      "ownerId": "caravan_luggage",
+      "sceneId": "desert_entrance",
+      "name": "商隊行李箱",
+      "width": 64,
+      "height": 64,
+      "bytes": 4912,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 250,
+        "y": 580,
+        "w": 170,
+        "h": 130
+      },
+      "linkedPuzzleId": null,
+      "visualDescription": "舊化木製旅行箱配黃銅扣帶，表面有長途沙塵磨損感。 透明去背物件圖示，繪製於「沙漠入口」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "caravan luggage"
+      ],
+      "usage": "於場景「desert_entrance」之熱區 (250,580,170×130) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.caravan_luggage.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_ancient_stele",
+      "path": "assets/objects/interactive/ancient_stele.png",
+      "category": "interactive_object",
+      "ownerId": "ancient_stele",
+      "sceneId": "desert_entrance",
+      "name": "古老石碑",
+      "width": 64,
+      "height": 64,
+      "bytes": 3077,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 890,
+        "y": 360,
+        "w": 160,
+        "h": 250
+      },
+      "linkedPuzzleId": "p2_stele_direction",
+      "visualDescription": "刻有太陽與古代紋飾的垂直沙岩紀念碑石。 透明去背物件圖示，繪製於「沙漠入口」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "ancient stele"
+      ],
+      "usage": "於場景「desert_entrance」之熱區 (890,360,160×250) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.ancient_stele.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_merchant_stall",
+      "path": "assets/objects/interactive/merchant_stall.png",
+      "category": "interactive_object",
+      "ownerId": "merchant_stall",
+      "sceneId": "lost_city",
+      "name": "商人攤位密碼箱",
+      "width": 64,
+      "height": 64,
+      "bytes": 2119,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 260,
+        "y": 470,
+        "w": 210,
+        "h": 180
+      },
+      "linkedPuzzleId": "p4_market_code",
+      "visualDescription": "彩色條紋遮陽布幔頂篷的木製沙漠市集攤位。 透明去背物件圖示，繪製於「失落城市」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "merchant stall"
+      ],
+      "usage": "於場景「lost_city」之熱區 (260,470,210×180) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.merchant_stall.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_stone_calendar",
+      "path": "assets/objects/interactive/stone_calendar.png",
+      "category": "interactive_object",
+      "ownerId": "stone_calendar",
+      "sceneId": "lost_city",
+      "name": "七日石製日曆",
+      "width": 64,
+      "height": 64,
+      "bytes": 4299,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 980,
+        "y": 420,
+        "w": 180,
+        "h": 170
+      },
+      "linkedPuzzleId": "p6_stone_calendar",
+      "visualDescription": "圓形雕刻七個日期分區的古代沙岩石製日曆盤。 透明去背物件圖示，繪製於「失落城市」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "stone calendar"
+      ],
+      "usage": "於場景「lost_city」之熱區 (980,420,180×170) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.stone_calendar.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_inn_register",
+      "path": "assets/objects/interactive/inn_register.png",
+      "category": "interactive_object",
+      "ownerId": "inn_register",
+      "sceneId": "seven_day_inn",
+      "name": "旅客登記簿",
+      "width": 64,
+      "height": 64,
+      "bytes": 3039,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 490,
+        "y": 490,
+        "w": 140,
+        "h": 110
+      },
+      "linkedPuzzleId": "p7_inn_register",
+      "visualDescription": "攤開的紅棕色皮革旅館住客登記簿與羽毛筆。 透明去背物件圖示，繪製於「七日旅館」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "inn register"
+      ],
+      "usage": "於場景「seven_day_inn」之熱區 (490,490,140×110) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.inn_register.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_wall_clock",
+      "path": "assets/objects/interactive/wall_clock.png",
+      "category": "interactive_object",
+      "ownerId": "wall_clock",
+      "sceneId": "seven_day_inn",
+      "name": "牆上老掛鐘",
+      "width": 64,
+      "height": 64,
+      "bytes": 3248,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 750,
+        "y": 240,
+        "w": 140,
+        "h": 250
+      },
+      "linkedPuzzleId": "p8_wall_clock",
+      "visualDescription": "古典木質立式掛鐘，下方帶有亮面黃銅鐘擺。 透明去背物件圖示，繪製於「七日旅館」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "wall clock"
+      ],
+      "usage": "於場景「seven_day_inn」之熱區 (750,240,140×250) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.wall_clock.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_water_wheel",
+      "path": "assets/objects/interactive/water_wheel.png",
+      "category": "interactive_object",
+      "ownerId": "water_wheel",
+      "sceneId": "oasis",
+      "name": "古代水車與水管",
+      "width": 64,
+      "height": 64,
+      "bytes": 5079,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 260,
+        "y": 380,
+        "w": 220,
+        "h": 220
+      },
+      "linkedPuzzleId": "p10_irrigation_pipes",
+      "visualDescription": "架於石造水渠基座上的古代木葉輪水車。 透明去背物件圖示，繪製於「沙漠綠洲」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "water wheel"
+      ],
+      "usage": "於場景「oasis」之熱區 (260,380,220×220) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.water_wheel.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_sluice_gate",
+      "path": "assets/objects/interactive/sluice_gate.png",
+      "category": "interactive_object",
+      "ownerId": "sluice_gate",
+      "sceneId": "oasis",
+      "name": "石製水閘",
+      "width": 64,
+      "height": 64,
+      "bytes": 3642,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 1120,
+        "y": 420,
+        "w": 190,
+        "h": 210
+      },
+      "linkedPuzzleId": "p12_sluice_gate",
+      "visualDescription": "雕花沙岩水利閘門，上方裝有可旋轉水閥把手。 透明去背物件圖示，繪製於「沙漠綠洲」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "sluice gate"
+      ],
+      "usage": "於場景「oasis」之熱區 (1120,420,190×210) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.sluice_gate.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_ancient_scale",
+      "path": "assets/objects/interactive/ancient_scale.png",
+      "category": "interactive_object",
+      "ownerId": "ancient_scale",
+      "sceneId": "underground_market",
+      "name": "古代天秤",
+      "width": 64,
+      "height": 64,
+      "bytes": 2420,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 300,
+        "y": 440,
+        "w": 190,
+        "h": 180
+      },
+      "linkedPuzzleId": "p13_ancient_scale",
+      "visualDescription": "華麗黃金雙托盤古代平衡天秤。 透明去背物件圖示，繪製於「地下市場」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "ancient scale"
+      ],
+      "usage": "於場景「underground_market」之熱區 (300,440,190×180) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.ancient_scale.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_golden_altar",
+      "path": "assets/objects/interactive/golden_statue.png",
+      "category": "interactive_object",
+      "ownerId": "golden_altar",
+      "sceneId": "underground_market",
+      "name": "黃金雕像神秘祭壇",
+      "width": 64,
+      "height": 64,
+      "bytes": 1975,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 1000,
+        "y": 410,
+        "w": 220,
+        "h": 210
+      },
+      "linkedPuzzleId": "p15_golden_statues",
+      "visualDescription": "散發金光的古代神祇小型黃金雕像。 透明去背物件圖示，繪製於「地下市場」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "golden altar"
+      ],
+      "usage": "於場景「underground_market」之熱區 (1000,410,220×210) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.golden_altar.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_sun_disc_altar",
+      "path": "assets/objects/interactive/sun_disc.png",
+      "category": "interactive_object",
+      "ownerId": "sun_disc_altar",
+      "sceneId": "pyramid",
+      "name": "石製太陽盤",
+      "width": 64,
+      "height": 64,
+      "bytes": 3002,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 680,
+        "y": 390,
+        "w": 230,
+        "h": 210
+      },
+      "linkedPuzzleId": "p16_sun_disc_light",
+      "visualDescription": "嵌有中央反射鏡面的石製古代太陽盤祭壇。 透明去背物件圖示，繪製於「沙漠金字塔」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "sun disc altar"
+      ],
+      "usage": "於場景「pyramid」之熱區 (680,390,230×210) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.sun_disc_altar.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_animal_statues",
+      "path": "assets/objects/interactive/animal_statue.png",
+      "category": "interactive_object",
+      "ownerId": "animal_statues",
+      "sceneId": "pyramid",
+      "name": "四座動物雕像",
+      "width": 64,
+      "height": 64,
+      "bytes": 2734,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 1030,
+        "y": 360,
+        "w": 220,
+        "h": 250
+      },
+      "linkedPuzzleId": "p18_animal_statues",
+      "visualDescription": "沙岩精雕的古代胡狼守護神坐姿雕像。 透明去背物件圖示，繪製於「沙漠金字塔」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "animal statues"
+      ],
+      "usage": "於場景「pyramid」之熱區 (1030,360,220×250) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.animal_statues.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_seven_diaries_shelf",
+      "path": "assets/objects/interactive/seven_diaries.png",
+      "category": "interactive_object",
+      "ownerId": "seven_diaries_shelf",
+      "sceneId": "ancient_library",
+      "name": "七本古代日記書架",
+      "width": 64,
+      "height": 64,
+      "bytes": 3384,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 250,
+        "y": 310,
+        "w": 220,
+        "h": 310
+      },
+      "linkedPuzzleId": "p19_seven_diaries",
+      "visualDescription": "整齊疊放的七本厚重古代皮革精裝日記書疊。 透明去背物件圖示，繪製於「地下圖書館」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "seven diaries shelf"
+      ],
+      "usage": "於場景「ancient_library」之熱區 (250,310,220×310) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.seven_diaries_shelf.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_star_astrolabe",
+      "path": "assets/objects/interactive/star_astrolabe.png",
+      "category": "interactive_object",
+      "ownerId": "star_astrolabe",
+      "sceneId": "observatory",
+      "name": "七星水晶星盤",
+      "width": 64,
+      "height": 64,
+      "bytes": 4382,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 320,
+        "y": 460,
+        "w": 230,
+        "h": 200
+      },
+      "linkedPuzzleId": "p22_seven_star_crystals",
+      "visualDescription": "多環同心圓結構的精緻古銅天文星盤儀器。 透明去背物件圖示，繪製於「失落天文台」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "star astrolabe"
+      ],
+      "usage": "於場景「observatory」之熱區 (320,460,230×200) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.star_astrolabe.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_giant_gears",
+      "path": "assets/objects/interactive/giant_gear.png",
+      "category": "interactive_object",
+      "ownerId": "giant_gears",
+      "sceneId": "time_temple",
+      "name": "神殿巨型齒輪組",
+      "width": 64,
+      "height": 64,
+      "bytes": 5764,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 1020,
+        "y": 310,
+        "w": 230,
+        "h": 260
+      },
+      "linkedPuzzleId": "p27_temple_gears",
+      "visualDescription": "相互咬合的巨型青銅神殿機械齒輪組。 透明去背物件圖示，繪製於「時間神殿」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "giant gears"
+      ],
+      "usage": "於場景「time_temple」之熱區 (1020,310,230×260) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.giant_gears.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "obj_time_core_device",
+      "path": "assets/objects/interactive/time_hourglass.png",
+      "category": "interactive_object",
+      "ownerId": "time_core_device",
+      "sceneId": "final_day",
+      "name": "時間核心控制裝置",
+      "width": 64,
+      "height": 64,
+      "bytes": 3343,
+      "transparentBackground": true,
+      "hotspot": {
+        "x": 640,
+        "y": 300,
+        "w": 310,
+        "h": 350
+      },
+      "linkedPuzzleId": "p28_final_memory_core",
+      "visualDescription": "閃耀金青雙色光暈的魔法七日時間沙漏核心裝置。 透明去背物件圖示，繪製於「消失的真相」場景熱區內。",
+      "visualTags": [
+        "interactive prop",
+        "64x64",
+        "transparent",
+        "time core device"
+      ],
+      "usage": "於場景「final_day」之熱區 (640,300,310×350) 疊加繪製並提供滑鼠 Hover／修復光暈反饋。",
+      "codeRefs": [
+        "src/data/objects.js:OBJECTS.time_core_device.icon",
+        "src/scenes/SceneBase.js:render"
+      ]
+    },
+    {
+      "key": "ui_parchment",
+      "path": "assets/ui/panels/parchment_panel.png",
+      "ownerId": "parchment_panel",
+      "name": "古代羊皮紙面板框",
+      "visualDescription": "暖米黃色手繪羊皮紙紋理方形面板，四角綴有青銅與青綠松石古代雕花裝飾及深色輪廓線。",
+      "visualTags": [
+        "ui panel",
+        "parchment",
+        "bronze turquoise corners",
+        "256x256"
+      ],
+      "usage": "預載於 AssetLoader 供對話框、日誌與謎題面板作為標準古代羊皮紙邊框美術貼圖參考。",
+      "codeRefs": [
+        "src/core/Game.js:_preloadAssets"
+      ],
+      "category": "ui_panel",
+      "width": 256,
+      "height": 256,
+      "bytes": 26413,
+      "transparentBackground": true
+    },
+    {
+      "key": "ui_slot",
+      "path": "assets/ui/panels/inventory_slot.png",
+      "ownerId": "inventory_slot",
+      "name": "木質金邊背包格框",
+      "visualDescription": "雕刻深棕木紋正方形框，搭配古金邊飾角花，中央完全留空以疊加背包道具圖示。",
+      "visualTags": [
+        "ui inventory slot",
+        "carved wood",
+        "gold trim",
+        "256x256"
+      ],
+      "usage": "直接透過 CSS `.inv-slot` 作為底部背包欄每個道具格子的背景圖框。",
+      "codeRefs": [
+        "style.css:.inv-slot",
+        "src/core/Game.js:_preloadAssets"
+      ],
+      "category": "ui_panel",
+      "width": 256,
+      "height": 256,
+      "bytes": 17940,
+      "transparentBackground": true
+    }
+  ]
+}

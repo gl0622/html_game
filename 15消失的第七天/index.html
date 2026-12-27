@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《消失的第七天：沙漠中的失落文明》— 完整 10 場景探險版</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <!-- 頂部古代探險 HUD -->
+    <header class="top-hud">
+      <div class="hud-left">
+        <span id="hud-day-badge" class="day-pill">第 1 天 · 踏入沙漠的黎明</span>
+        <span id="hud-scene-name" class="scene-title">沙漠入口 — 被遺忘的旅人</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-progress" class="progress-pill">謎題進度：0 / 28</span>
+        <button id="btn-advance-day" class="hud-btn" type="button" title="推進一天／第7天結束後觸發時間循環重置">⏳ 推進一天</button>
+        <button id="btn-open-map" class="hud-btn" type="button" title="世界地圖 (M)">🗺 地圖</button>
+        <button id="btn-open-journal" class="hud-btn" type="button" title="探險日誌 (J)">📜 日誌</button>
+        <button id="btn-open-menu" class="hud-btn" type="button" title="系統與存檔 (ESC)">⚙ 選單</button>
+      </div>
+    </header>
+
+    <!-- 16:9 Canvas 2D 主場景舞台 -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="1600" height="900" aria-label="遊戲場景畫面"></canvas>
+
+      <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+      <!-- 人物對話框 -->
+      <section id="dialogue-box" class="dialogue-box" aria-live="polite">
+        <div class="dialogue-portrait-frame">
+          <img id="dialogue-portrait" src="assets/characters/alex/idle.png" alt="亞歷克斯">
+        </div>
+        <div class="dialogue-content">
+          <div id="dialogue-speaker" class="dialogue-speaker">亞歷克斯</div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div id="dialogue-next-hint" class="dialogue-next-hint">點擊繼續 ▸</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部羊皮紙與木質風格背包欄 -->
+    <footer class="inventory-dock">
+      <div class="inventory-meta">
+        <span id="selected-item-banner" class="selected-banner">已收集道具：0 件</span>
+        <div class="inventory-tools">
+          <button id="btn-combine-mode" class="inv-tool-btn" type="button">⚙ 組合道具</button>
+          <button id="btn-inspect-item" class="inv-tool-btn" type="button">🔍 檢視說明</button>
+        </div>
+      </div>
+      <div id="inventory-slots" class="inventory-slots" aria-label="探險背包"></div>
+    </footer>
+  </div>
+
+  <!-- 主選單覆蓋層 -->
+  <div id="main-menu-overlay" class="modal-backdrop">
+    <div class="menu-card parchment-frame">
+      <div class="menu-eyebrow">THE LOST SEVENTH DAY · POINT-AND-CLICK ADVENTURE</div>
+      <h1 class="menu-title">《消失的第七天》</h1>
+      <p class="menu-subtitle">沙漠中的失落文明 · 完整 10 場景探險版</p>
+      <p id="menu-loading-status" class="menu-loading">正在載入 PixelLab 美術素材⋯⋯</p>
+      <div class="menu-buttons">
+        <button id="btn-menu-new" class="btn-gold" type="button">開始新探索（進入場景 1）</button>
+        <button id="btn-menu-continue" class="btn-stone" type="button" disabled>繼續上次探索</button>
+        <button id="btn-menu-intro" class="btn-stone" type="button">觀看 6 幕開場介紹（含配樂）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 道具詳細說明彈窗 -->
+  <div id="item-detail-modal" class="modal-backdrop">
+    <div class="modal-card small-card parchment-frame">
+      <div class="modal-head">
+        <h2 id="item-detail-name">道具名稱</h2>
+        <button id="btn-item-detail-close" class="close-btn" type="button">✕</button>
+      </div>
+      <div class="item-detail-body">
+        <div class="item-detail-icon-box">
+          <img id="item-detail-img" src="" alt="">
+        </div>
+        <div>
+          <div id="item-detail-category" class="badge-tag">分類</div>
+          <p id="item-detail-desc" class="detail-desc"></p>
+          <button id="btn-item-detail-select" class="btn-gold" type="button">手持此道具使用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 多謎題互動動態面板 -->
+  <div id="puzzle-modal" class="modal-backdrop">
+    <div class="modal-card large-card parchment-frame">
+      <div class="modal-head">
+        <h2 id="puzzle-modal-title">古代謎題互動面板</h2>
+        <button id="btn-stele-close" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="puzzle-dynamic-root"></div>
+    </div>
+  </div>
+
+  <!-- 探險日誌彈窗 -->
+  <div id="journal-modal" class="modal-backdrop">
+    <div class="modal-card large-card parchment-frame">
+      <div class="modal-head">
+        <h2>亞歷克斯的探險日誌</h2>
+        <button id="btn-close-journal" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="journal-tabs" class="journal-tabs">
+        <button class="tab-btn is-active" data-tab="quests" type="button">任務進度</button>
+        <button class="tab-btn" data-tab="clues" type="button">已發現線索</button>
+        <button class="tab-btn" data-tab="dialogues" type="button">對話紀錄</button>
+        <button class="tab-btn" data-tab="timeline" type="button">七日與記憶</button>
+      </div>
+      <div id="journal-body" class="journal-body"></div>
+    </div>
+  </div>
+
+  <!-- SVG 世界地圖彈窗 -->
+  <div id="map-modal" class="modal-backdrop">
+    <div class="modal-card large-card parchment-frame">
+      <div class="modal-head">
+        <h2>失落文明探索地圖（10 場景總覽）</h2>
+        <button id="btn-close-map" class="close-btn" type="button">✕</button>
+      </div>
+      <svg id="world-map-svg" viewBox="0 0 1500 800" class="world-map-svg"></svg>
+      <div id="world-map-info" class="world-map-info">點擊地圖節點查看區域說明。</div>
+    </div>
+  </div>
+
+  <!-- ESC 系統與存讀檔選單 -->
+  <div id="system-menu-modal" class="modal-backdrop">
+    <div class="modal-card medium-card parchment-frame">
+      <div class="modal-head">
+        <h2>系統選單與存檔管理</h2>
+        <button id="btn-sys-close" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="save-slots-container" class="save-slots"></div>
+      <div class="sys-footer-actions">
+        <button id="btn-sys-audio" class="btn-stone" type="button">🔊 音效開啟中（點擊靜音）</button>
+        <button id="btn-sys-reset" class="btn-stone" type="button">重新開始場景 1</button>
+        <a class="btn-stone" href="intro.html">重看開場動畫</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 階段探索通關結算視窗 -->
+  <div id="scene-complete-modal" class="modal-backdrop">
+    <div class="modal-card medium-card parchment-frame">
+      <div class="modal-head">
+        <h2 id="scene-complete-title">✦ 探索階段完成！</h2>
+      </div>
+      <p id="scene-complete-lead" class="complete-lead">
+        你成功完成目前場景的關鍵解謎並尋回重要記憶水晶與道具線索。
+      </p>
+      <p id="scene-complete-next" class="complete-next">
+        新的探險道路已經敞開，你可以繼續留在目前場景複查或重溫整段探險！
+      </p>
+      <div class="puzzle-actions">
+        <button id="btn-complete-stay" class="btn-stone" type="button">留在目前場景繼續探索</button>
+        <button id="btn-complete-restart" class="btn-gold" type="button">重新開始全部探險</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第十章三重結局劇院視窗 -->
+  <div id="ending-modal" class="modal-backdrop">
+    <div class="modal-card medium-card parchment-frame ending-theater-card">
+      <div class="ending-badge-row">
+        <span id="ending-code-badge" class="ending-badge">ENDING</span>
+      </div>
+      <h2 id="ending-title" class="ending-title">結局標題</h2>
+      <p id="ending-subtitle" class="ending-subtitle">ENDING SUBTITLE</p>
+      <p id="ending-summary" class="ending-summary"></p>
+      <div id="ending-unlocked-list" class="ending-unlocked-bar"></div>
+      <div class="puzzle-actions">
+        <button id="btn-ending-replay-choice" class="btn-stone" type="button">返回時間核心改選其他結局</button>
+        <button id="btn-ending-new-loop" class="btn-gold" type="button">開啟新一輪七日循環（保留記憶與關鍵道具）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- F9 開發模式 StateValidator 與除錯面板 -->
+  <div id="debug-modal" class="modal-backdrop">
+    <div class="modal-card large-card dark-debug">
+      <div class="modal-head">
+        <h2>StateValidator 狀態一致性檢查器 & Debug Log (F9)</h2>
+        <div>
+          <button id="btn-run-validator" class="btn-mini" type="button">重新執行檢查</button>
+          <button id="btn-debug-close" class="close-btn" type="button">✕</button>
+        </div>
+      </div>
+      <pre id="debug-output" class="debug-output"></pre>
+    </div>
+  </div>
+</body>
+</html>

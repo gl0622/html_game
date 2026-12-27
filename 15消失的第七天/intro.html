@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《消失的第七天：沙漠中的失落文明》— 開場介紹</title>
+  <link rel="stylesheet" href="intro.css">
+  <script defer src="intro-audio.js"></script>
+  <script defer src="intro.js"></script>
+</head>
+<body>
+  <!-- 開場蠟封信件啟動遮罩（兼任解鎖 Web Audio 自動播放） -->
+  <div id="start-overlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+    <div class="letter-card">
+      <div class="letter-seal" aria-hidden="true">七</div>
+      <div class="letter-eyebrow">URGENT DISPATCH · 失蹤考古隊密函</div>
+      <h1 id="letter-heading" class="letter-title">《消失的第七天：沙漠中的失落文明》</h1>
+      <blockquote class="letter-quote">
+        「如果你收到這封信，請不要相信第七天。」
+      </blockquote>
+      <p class="letter-note">
+        你是一名年輕的考古學家亞歷克斯。依照信中座標深入現代地圖未曾記載的沙漠前，請先拆開這封序章簡報，開啟專屬沙漠配樂與六幕視覺序曲。
+      </p>
+      <div class="letter-actions">
+        <button id="btn-start-experience" class="btn-primary" type="button">
+          拆封並開啟開場序幕（含配樂）
+        </button>
+        <button id="btn-start-muted" class="btn-secondary" type="button">
+          靜音開啟序幕
+        </button>
+        <div id="preload-status" class="preload-status" aria-live="polite">
+          正在準備 6 張開場原畫⋯⋯
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主劇院舞台 -->
+  <main class="cinema-shell">
+    <section class="cinema-stage" aria-label="開場動畫劇院">
+      <span class="corner-ornament tl" aria-hidden="true"></span>
+      <span class="corner-ornament tr" aria-hidden="true"></span>
+      <span class="corner-ornament bl" aria-hidden="true"></span>
+      <span class="corner-ornament br" aria-hidden="true"></span>
+
+      <!-- 雙層疊化影像 -->
+      <img id="layer-a" class="slide-layer" src="assets/intro/intro_01.png" alt="開場序幕畫面">
+      <img id="layer-b" class="slide-layer" src="assets/intro/intro_01.png" alt="" aria-hidden="true">
+
+      <!-- 氣氛濾鏡、動態粒子 Canvas 與暗角 -->
+      <div id="atmosphere-tint" class="atmosphere-tint" aria-hidden="true"></div>
+      <canvas id="fx-canvas" class="fx-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+      <div class="vignette-layer" aria-hidden="true"></div>
+
+      <!-- 頂部幕次資訊 -->
+      <header class="stage-topbar">
+        <div class="scene-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="scene-badge-text">PROLOGUE · 神秘的來信</span>
+        </div>
+        <div id="scene-counter" class="scene-counter">01 / 06</div>
+      </header>
+
+      <!-- 幕 1–5 字幕框 -->
+      <div id="caption-overlay" class="caption-overlay">
+        <div id="caption-kicker" class="caption-kicker">PROLOGUE · 神秘的來信</div>
+        <h2 id="caption-headline" class="caption-headline">「在世界的盡頭，曾經存在一個被時間遺忘的文明。」</h2>
+        <p id="caption-subtext" class="caption-subtext">
+          你收到一封來自失蹤考古隊的信件，信中只寫著一句警告：「如果你收到這封信，請不要相信第七天。」
+        </p>
+      </div>
+
+      <!-- 幕 6：標題終幕 -->
+      <div id="finale-overlay" class="finale-overlay" aria-hidden="true">
+        <div class="finale-header">
+          <div class="finale-eyebrow">THE LOST SEVENTH DAY · 序幕終章</div>
+          <h1 class="finale-title">《消失的第七天》</h1>
+          <p class="finale-subtitle">THE LOST SEVENTH DAY: THE FORGOTTEN DESERT CIVILIZATION</p>
+        </div>
+        <div class="finale-footer">
+          <p class="finale-tagline">「你只有七天，可以找回真相。」</p>
+          <div class="finale-actions">
+            <button id="btn-begin-investigation" class="btn-primary" type="button">開始調查</button>
+            <button id="btn-replay-finale" class="btn-secondary" type="button">重新播放開場</button>
+            <button id="btn-gallery-finale" class="btn-secondary" type="button">瀏覽 6 張原畫</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部播放器控制列 -->
+  <nav class="control-dock" aria-label="開場播放器控制列">
+    <div id="segment-bar" class="segment-bar" role="tablist" aria-label="開場章節進度">
+      <button class="segment-btn" type="button" data-index="0" aria-label="第 1 幕：神秘的來信"><span class="segment-fill"></span></button>
+      <button class="segment-btn" type="button" data-index="1" aria-label="第 2 幕：失落的沙漠城市"><span class="segment-fill"></span></button>
+      <button class="segment-btn" type="button" data-index="2" aria-label="第 3 幕：七日旅館與日記"><span class="segment-fill"></span></button>
+      <button class="segment-btn" type="button" data-index="3" aria-label="第 4 幕：七日時間沙漏"><span class="segment-fill"></span></button>
+      <button class="segment-btn" type="button" data-index="4" aria-label="第 5 幕：沙粒倒流"><span class="segment-fill"></span></button>
+      <button class="segment-btn" type="button" data-index="5" aria-label="第 6 幕：消失的第七天"><span class="segment-fill"></span></button>
+    </div>
+
+    <div class="control-row">
+      <div class="ctrl-group">
+        <button id="btn-prev" class="ctrl-btn" type="button" title="上一幕 (←)">◀ 上一幕</button>
+        <button id="btn-play-pause" class="ctrl-btn is-highlight" type="button" title="播放 / 暫停 (Space)">⏸ 暫停</button>
+        <button id="btn-next" class="ctrl-btn" type="button" title="下一幕 (→)">下一幕 ▶</button>
+        <button id="btn-skip-finale" class="ctrl-btn" type="button">跳至標題</button>
+      </div>
+
+      <div class="ctrl-group">
+        <button id="btn-audio-toggle" class="ctrl-btn is-highlight" type="button" title="切換配樂靜音 (M)">
+          <span id="eq-bars" class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="audio-label">配樂播放中</span>
+        </button>
+        <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="72" aria-label="音樂音量">
+        <button id="btn-open-gallery" class="ctrl-btn" type="button" title="瀏覽 6 張原畫 (G)">原畫畫廊</button>
+        <button id="btn-replay" class="ctrl-btn" type="button" title="重新播放 (R)">重播</button>
+        <span class="hint-shortcut">←/→ 切幕 · Space 暫停 · M 靜音</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 6 張開場原畫畫廊彈窗 -->
+  <div id="gallery-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="gallery-title" class="modal-title">開場原畫畫廊（6 幕完整收錄）</h2>
+        <button id="btn-close-gallery" class="ctrl-btn" type="button">關閉 ✕</button>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- 「開始調查」序章任務簡報彈窗 -->
+  <div id="dossier-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="dossier-title" class="modal-title">探險檔案：準備進入場景 1 — 沙漠入口</h2>
+        <button id="btn-close-dossier" class="ctrl-btn" type="button">返回劇院 ✕</button>
+      </div>
+      <div class="dossier-body">
+        <img class="dossier-preview" src="assets/intro/intro_01.png" alt="沙漠入口與亞歷克斯">
+        <div>
+          <p style="margin-top:0; line-height:1.7; color:var(--gold-bright);">
+            「你已抵達神秘座標所指的未知沙漠邊緣。遠方沙塵暴之後，正是陷入七日循環的失落古城。」
+          </p>
+          <ul class="dossier-list">
+            <li><strong>主角身份</strong>：年輕考古學家亞歷克斯</li>
+            <li><strong>隨身線索</strong>：失蹤考古隊信件（「請不要相信第七天」）</li>
+            <li><strong>首站目標</strong>：調查半埋沙中的商隊馬車與古老石碑，修復破損指南針</li>
+            <li><strong>序幕進度</strong>：已完成 6 幕視覺序曲與故事背景簡報</li>
+          </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn-primary" href="index.html?start=1" style="text-decoration:none;">直接進入場景 1 開始探索 ➔</a>
+            <button id="btn-dossier-gallery" class="btn-secondary" type="button">回顧 6 張原畫</button>
+            <button id="btn-dossier-replay" class="btn-secondary" type="button">從第 1 幕重溫序曲</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
