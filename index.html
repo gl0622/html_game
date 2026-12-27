@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 遊戲合集大廳 — HTML Game Hub</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --bg-accent: #131c36;
+      --card: rgba(20, 29, 54, 0.84);
+      --card-hover: rgba(28, 41, 74, 0.96);
+      --border: rgba(134, 179, 255, 0.2);
+      --border-hover: rgba(94, 234, 212, 0.55);
+      --ink: #eef4ff;
+      --muted: #9eb0d1;
+      --cyan: #4de6e1;
+      --amber: #ffd166;
+      --pink: #ff6b9d;
+      --green: #5ef2a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(77, 230, 225, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(255, 107, 157, 0.14), transparent 58%),
+        linear-gradient(180deg, #0b1020 0%, #090d1a 100%);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 32px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(24, 36, 68, 0.92), rgba(14, 21, 42, 0.92));
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      min-width: 108px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+      color: var(--amber);
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(18, 26, 48, 0.85);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: rgba(77, 230, 225, 0.45);
+    }
+
+    .filter-btn.active {
+      color: #06131c;
+      background: linear-gradient(110deg, var(--cyan), var(--green));
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(77, 230, 225, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(13, 20, 39, 0.9);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(77, 230, 225, 0.16);
+    }
+
+    .group-section {
+      margin-bottom: 34px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .dir-badge {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(77, 230, 225, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(77, 230, 225, 0.3);
+    }
+
+    .group-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .card-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .file-path {
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .desc {
+      color: #c8d5ee;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #b7c8e8;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .play-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      color: #06131c;
+      background: linear-gradient(110deg, var(--cyan), var(--green));
+      box-shadow: 0 6px 20px rgba(77, 230, 225, 0.22);
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .play-link:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: 18px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      background: rgba(15, 22, 42, 0.6);
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      header.hero {
+        padding: 22px 20px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">HTML_GAME · ARCADE COLLECTION</span>
+        <h1>HTML 網頁遊戲合集</h1>
+        <p>收錄本專案各目錄下的所有純網頁遊戲程式，點選任一遊戲卡片即可直接進入遊玩。</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <strong>5</strong>
+          <span>遊戲目錄</span>
+        </div>
+        <div class="stat-box">
+          <strong>10</strong>
+          <span>可玩遊戲</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-dir="all">全部目錄 (10)</button>
+        <button class="filter-btn" data-dir="17跑酷">17跑酷 (1)</button>
+        <button class="filter-btn" data-dir="27-parkour-codex">27-parkour-codex (1)</button>
+        <button class="filter-btn" data-dir="F03">F03 (1)</button>
+        <button class="filter-btn" data-dir="run01">run01 (5)</button>
+        <button class="filter-btn" data-dir="炸彈超人">炸彈超人 (2)</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜尋遊戲名稱、簡介或關鍵字..." aria-label="搜尋遊戲">
+      </div>
+    </div>
+
+    <main id="catalog">
+      <!-- 17跑酷 -->
+      <section class="group-section" data-group="17跑酷">
+        <div class="group-header">
+          <div class="group-title">
+            <span>⚔️ 橫向動作冒險</span>
+            <span class="dir-badge">17跑酷/</span>
+          </div>
+          <span class="group-count">1 款遊戲</span>
+        </div>
+        <div class="grid">
+          <article class="card" data-dir="17跑酷" data-search="NEON RONIN 橫向捲軸動作遊戲 霓虹都市 熔岩要塞 極光凍原 BOSS 賽博龐克 17跑酷">
+            <div class="card-top">
+              <div class="icon-wrap">🥷</div>
+              <div class="card-meta">
+                <h3>NEON RONIN — 橫向捲軸動作遊戲</h3>
+                <span class="file-path">17跑酷/index.html</span>
+              </div>
+            </div>
+            <p class="desc">使用純 HTML、SVG 與 Web Audio API 製作的賽博龐克橫向動作遊戲。收錄「霓虹都市」、「熔岩要塞」、「極光凍原」三大主題關卡與專屬 BOSS，支援二段跳、武器攻擊與無敵衝刺。</p>
+            <div class="tags">
+              <span class="tag">3 大關卡</span>
+              <span class="tag">BOSS 戰</span>
+              <span class="tag">SVG + Web Audio</span>
+            </div>
+            <a class="play-link" href="17跑酷/index.html">開始遊玩 →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 27-parkour-codex -->
+      <section class="group-section" data-group="27-parkour-codex">
+        <div class="group-header">
+          <div class="group-title">
+            <span>⚡ 霓虹城市跑酷</span>
+            <span class="dir-badge">27-parkour-codex/</span>
+          </div>
+          <span class="group-count">1 款遊戲</span>
+        </div>
+        <div class="grid">
+          <article class="card" data-dir="27-parkour-codex" data-search="霓虹疾行 Neon Rush 跑酷 射擊 晶片 屋頂 27-parkour-codex">
+            <div class="card-top">
+              <div class="icon-wrap">🌆</div>
+              <div class="card-meta">
+                <h3>霓虹疾行 — Neon Rush</h3>
+                <span class="file-path">27-parkour-codex/index.html</span>
+              </div>
+            </div>
+            <p class="desc">賽博霓虹風格的橫向跑酷射擊遊戲。穿越夜色屋頂、閃避尖刺與守衛，沿途發射雷射光束並收集能量晶片衝向城市終點，支援二段跳與最佳成績紀錄。</p>
+            <div class="tags">
+              <span class="tag">橫向跑酷</span>
+              <span class="tag">二段跳 + 射擊</span>
+              <span class="tag">SVG 畫面</span>
+            </div>
+            <a class="play-link" href="27-parkour-codex/index.html">開始遊玩 →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- F03 -->
+      <section class="group-section" data-group="F03">
+        <div class="group-header">
+          <div class="group-title">
+            <span>🚀 太空彈幕射擊</span>
+            <span class="dir-badge">F03/</span>
+          </div>
+          <span class="group-count">1 款遊戲</span>
+        </div>
+        <div class="grid">
+          <article class="card" data-dir="F03" data-search="Space Shooter 太空戰機 射擊 飛彈 雷射 BOSS 彈幕 F03">
+            <div class="card-top">
+              <div class="icon-wrap">🚀</div>
+              <div class="card-meta">
+                <h3>Space Shooter — 太空戰機射擊</h3>
+                <span class="file-path">F03/index.html</span>
+              </div>
+            </div>
+            <p class="desc">直向捲軸太空彈幕射擊遊戲，支援鍵盤 WASD／方向鍵與觸控滑動自動開火。可挑選不同戰機、拾取追蹤飛彈與雷射強化道具，迎戰 20 波敵軍與多階段巨型 BOSS。</p>
+            <div class="tags">
+              <span class="tag">多機型選擇</span>
+              <span class="tag">20 波挑戰</span>
+              <span class="tag">飛彈／雷射強化</span>
+            </div>
+            <a class="play-link" href="F03/index.html">開始遊玩 →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- run01 -->
+      <section class="group-section" data-group="run01">
+        <div class="group-header">
+          <div class="group-title">
+            <span>🏁 派對競速與無限跑酷</span>
+            <span class="dir-badge">run01/</span>
+          </div>
+          <span class="group-count">5 款遊戲</span>
+        </div>
+        <div class="grid">
+          <article class="card" data-dir="run01" data-search="黑仔派對 HEIZAI PARTY 街頭競速 Lv1 暗黑 飛撲 run01 eggy_party">
+            <div class="card-top">
+              <div class="icon-wrap">😎</div>
+              <div class="card-meta">
+                <h3>黑仔派對 — HEIZAI PARTY (Lv1)</h3>
+                <span class="file-path">run01/eggy_party.html</span>
+              </div>
+            </div>
+            <p class="desc">暗黑街頭風格的橫向派對競速闖關遊戲。可自由切換 5 款角色造型，在霓虹暗巷中躲避工地擺錘與滾動輪胎，善用二段跳與 Shift 飛撲搶先衝向金冠終點。</p>
+            <div class="tags">
+              <span class="tag">派對系列 Lv1</span>
+              <span class="tag">5 款造型</span>
+              <span class="tag">4 人競速</span>
+            </div>
+            <a class="play-link" href="run01/eggy_party.html">開始遊玩 →</a>
+          </article>
+
+          <article class="card" data-dir="run01" data-search="七龍珠派對 DRAGON BALL PARTY 悟空 筋斗雲 龜派氣功 Lv2 run01 dragon_ball">
+            <div class="card-top">
+              <div class="icon-wrap">🐉</div>
+              <div class="card-meta">
+                <h3>七龍珠派對 — DRAGON BALL PARTY (Lv2)</h3>
+                <span class="file-path">run01/dragon_ball.html</span>
+              </div>
+            </div>
+            <p class="desc">七龍珠主題橫向派對競速遊戲。可選擇悟空、貝吉塔、比克、超賽、魔人造型，踩筋斗雲躍過障礙並閃避布歐錘，集齊 7 顆龍珠啟動超賽加速與龜派氣功衝刺。</p>
+            <div class="tags">
+              <span class="tag">派對系列 Lv2</span>
+              <span class="tag">龜派衝刺</span>
+              <span class="tag">集齊 7 龍珠加速</span>
+            </div>
+            <a class="play-link" href="run01/dragon_ball.html">開始遊玩 →</a>
+          </article>
+
+          <article class="card" data-dir="run01" data-search="火影派對 NARUTO PARTY 鳴人 螺旋丸 木葉 九尾 Lv3 run01 naruto">
+            <div class="card-top">
+              <div class="icon-wrap">🍥</div>
+              <div class="card-meta">
+                <h3>火影派對 — NARUTO PARTY (Lv3)</h3>
+                <span class="file-path">run01/naruto.html</span>
+              </div>
+            </div>
+            <p class="desc">火影忍者主題木葉屋頂疾走競速遊戲。可切換鳴人、佐助、小櫻／卡卡西、九尾與曉等角色造型，躲避手裏劍、施放螺旋丸衝刺，收集拉麵即可觸發九尾化加速。</p>
+            <div class="tags">
+              <span class="tag">派對系列 Lv3</span>
+              <span class="tag">螺旋丸衝刺</span>
+              <span class="tag">拉麵九尾化</span>
+            </div>
+            <a class="play-link" href="run01/naruto.html">開始遊玩 →</a>
+          </article>
+
+          <article class="card" data-dir="run01" data-search="鐵金鋼派對 IRON STEEL PARTY 鋼鐵人 機甲 反應爐 脈衝噴射 Lv4 run01 iron_man">
+            <div class="card-top">
+              <div class="icon-wrap">🤖</div>
+              <div class="card-meta">
+                <h3>鐵金鋼派對 — IRON STEEL PARTY (Lv4)</h3>
+                <span class="file-path">run01/iron_man.html</span>
+              </div>
+            </div>
+            <p class="desc">鋼鐵機甲主題橫向競速闖關遊戲。提供馬克 42、戰爭機器、救援裝甲、浩克毀滅者、奈米科技等造型，施放脈衝噴射閃避機甲重錘，集齊 7 顆方舟反應爐發動超載衝刺。</p>
+            <div class="tags">
+              <span class="tag">派對系列 Lv4</span>
+              <span class="tag">脈衝噴射</span>
+              <span class="tag">反應爐超載</span>
+            </div>
+            <a class="play-link" href="run01/iron_man.html">開始遊玩 →</a>
+          </article>
+
+          <article class="card" data-dir="run01" data-search="無限跑酷 Endless Parkour 金幣 二段跳 最高分 run01 parkour">
+            <div class="card-top">
+              <div class="icon-wrap">🏃</div>
+              <div class="card-meta">
+                <h3>無限跑酷 — Endless Parkour</h3>
+                <span class="file-path">run01/parkour.html</span>
+              </div>
+            </div>
+            <p class="desc">節奏明快的橫向無盡跑酷挑戰。支援空白鍵、方向鍵或滑鼠點擊進行單段／二段跳躍與長按連跳，隨著跑速持續提升閃避障礙並收集金幣，挑戰更高分數紀錄。</p>
+            <div class="tags">
+              <span class="tag">無盡挑戰</span>
+              <span class="tag">二段跳／連跳</span>
+              <span class="tag">最高分紀錄</span>
+            </div>
+            <a class="play-link" href="run01/parkour.html">開始遊玩 →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 炸彈超人 -->
+      <section class="group-section" data-group="炸彈超人">
+        <div class="group-header">
+          <div class="group-title">
+            <span>💣 經典迷宮爆破</span>
+            <span class="dir-badge">炸彈超人/</span>
+          </div>
+          <span class="group-count">2 款遊戲</span>
+        </div>
+        <div class="grid">
+          <article class="card" data-dir="炸彈超人" data-search="炸彈超人 卡通迷宮大作戰 冰原 火山 遺跡 8關 炸彈">
+            <div class="card-top">
+              <div class="icon-wrap">💣</div>
+              <div class="card-meta">
+                <h3>炸彈超人 · 卡通迷宮大作戰</h3>
+                <span class="file-path">炸彈超人/index.html</span>
+              </div>
+            </div>
+            <p class="desc">卡通向量風格的經典炸彈超人迷宮動作遊戲。包含全 8 關與四大主題場景，結合冰原滑行、火山熔岩、遺跡開關與石門等特色機關，放置炸彈炸開木箱並打倒所有怪物。</p>
+            <div class="tags">
+              <span class="tag">全 8 關</span>
+              <span class="tag">四大主題機關</span>
+              <span class="tag">卡通向量動畫</span>
+            </div>
+            <a class="play-link" href="炸彈超人/index.html">開始遊玩 →</a>
+          </article>
+
+          <article class="card" data-dir="炸彈超人" data-search="炸彈超人 12關 傳送門 翠綠草原 觸控 index_sonet2">
+            <div class="card-top">
+              <div class="icon-wrap">🔥</div>
+              <div class="card-meta">
+                <h3>炸彈超人（12 關強化版）</h3>
+                <span class="file-path">炸彈超人/index_sonet2.html</span>
+              </div>
+            </div>
+            <p class="desc">支援鍵盤與手機觸控虛擬按鍵的炸彈超人版本。收錄從翠綠草原、金黃秋林、冰霜雪原到彩虹終章共 12 個關卡，炸開木箱、收集火力道具、消滅怪物並尋找傳送門過關。</p>
+            <div class="tags">
+              <span class="tag">共 12 關</span>
+              <span class="tag">觸控支援</span>
+              <span class="tag">傳送門逃脫</span>
+            </div>
+            <a class="play-link" href="炸彈超人/index_sonet2.html">開始遊玩 →</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="empty-state" id="emptyState">
+      找不到符合條件的遊戲，請試試其他關鍵字或切換目錄篩選。
+    </div>
+
+    <footer>
+      HTML Game Hub · 共收錄 5 個目錄、10 款 HTML 網頁遊戲
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const searchInput = document.getElementById('searchInput');
+      const sections = Array.from(document.querySelectorAll('.group-section'));
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const emptyState = document.getElementById('emptyState');
+
+      let activeDir = 'all';
+
+      function applyFilter() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let visibleTotal = 0;
+
+        sections.forEach(section => {
+          const groupDir = section.dataset.group;
+          let sectionVisible = 0;
+
+          section.querySelectorAll('.card').forEach(card => {
+            const matchDir = activeDir === 'all' || card.dataset.dir === activeDir;
+            const text = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+            const matchSearch = !keyword || text.includes(keyword);
+            const show = matchDir && matchSearch;
+            card.style.display = show ? '' : 'none';
+            if (show) {
+              sectionVisible++;
+              visibleTotal++;
+            }
+          });
+
+          section.style.display = sectionVisible > 0 ? '' : 'none';
+        });
+
+        emptyState.classList.toggle('show', visibleTotal === 0);
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDir = btn.dataset.dir;
+          filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
