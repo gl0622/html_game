@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《最後一班幽靈列車》The Last Ghost Train — 開場介紹</title>
+  <link rel="stylesheet" href="intro.css" />
+</head>
+<body>
+  <!-- 檢票入場遮罩（解鎖瀏覽器音訊並營造登車儀式感） -->
+  <div id="ticketGate" class="overlay-backdrop">
+    <div class="ticket-card">
+      <div class="ticket-serial">NO. 2359 ｜ MIDNIGHT EXPRESS ｜ ONE-WAY</div>
+      <h1 class="ticket-title">最後一班幽靈列車</h1>
+      <div class="ticket-en">The Last Ghost Train</div>
+      <div class="ticket-route">
+        <span>起點：午夜廢棄月台</span>
+        <span>━━━▶</span>
+        <span>終點：？？？</span>
+      </div>
+      <p class="ticket-desc">
+        午夜 23:59，一封沒有寄件人的車票通知將你引至廢棄車站。<br />
+        請戴上耳機或開啟音響，出示車票，踏入停滯在午夜的神秘列車。
+      </p>
+      <button id="boardTrainBtn" class="board-btn" type="button">
+        出示車票・登上列車
+      </button>
+    </div>
+  </div>
+
+  <!-- 主劇院介面 -->
+  <main class="theater-shell">
+    <!-- 頂部復古蒸汽龐克 HUD -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <div class="hud-title">《最後一班幽靈列車》</div>
+        <div class="hud-subtitle">The Last Ghost Train · Opening Prologue</div>
+      </div>
+      <div id="hudLocation" class="hud-location">目前車廂：午夜廢棄車站</div>
+      <div class="hud-clock">
+        <span class="clock-label">車廂時刻</span>
+        <span class="clock-digits">23:59</span>
+      </div>
+    </header>
+
+    <!-- 中央 16:9 寬銀幕像素美術舞台 -->
+    <section class="stage-frame" aria-label="開場劇情畫面">
+      <img id="stageLayerA" class="stage-layer" src="assets/intro/intro_01.png" alt="開場場景" />
+      <img id="stageLayerB" class="stage-layer" src="assets/intro/intro_01.png" alt="開場場景過渡" />
+      <canvas id="atmosphereCanvas" class="stage-canvas"></canvas>
+      <div class="stage-vignette"></div>
+      <div id="stageBadge" class="stage-chapter-badge">序幕｜SCENE 01</div>
+    </section>
+
+    <!-- 下方字幕旁白框 -->
+    <section id="narrativeBox" class="narrative-box" title="點擊可立即顯示完整旁白">
+      <div class="narrative-header">
+        <h2 id="sceneHeading" class="scene-heading">第一幕｜午夜 23:59・廢棄車站</h2>
+        <span id="sceneEn" class="scene-en">Midnight 23:59 · The Abandoned Platform</span>
+      </div>
+      <p id="narrationText" class="narration-text"></p>
+      <div id="cluesRow" class="clues-row"></div>
+    </section>
+
+    <!-- 底部控制列與車廂進度 -->
+    <footer class="controls-bar">
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="controls-inner">
+        <div id="carriageDots" class="carriage-dots" aria-label="車廂章節切換"></div>
+
+        <div class="transport-group">
+          <button id="prevBtn" class="ctrl-btn" type="button">◀ 上一幕</button>
+          <button id="playPauseBtn" class="ctrl-btn primary" type="button">⏸ 暫停</button>
+          <button id="nextBtn" class="ctrl-btn" type="button">下一幕 ▶</button>
+        </div>
+
+        <div class="audio-group">
+          <button id="muteBtn" class="ctrl-btn" type="button">🔊 音效</button>
+          <input
+            id="volumeSlider"
+            class="volume-slider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.72"
+            aria-label="音量調整"
+          />
+          <button id="skipBtn" class="ctrl-btn" type="button">總覽結局 ⏭</button>
+          <a class="ctrl-btn link-btn" href="game.html">進入遊戲 ▶</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 結尾主標題、結局預告與劇照畫廊 -->
+  <div id="finaleOverlay" class="overlay-backdrop hidden">
+    <div class="finale-card">
+      <div class="ticket-serial">THE END OF THE PROLOGUE · 三重命運等待揭曉</div>
+      <h2 class="ticket-title">最後一班幽靈列車</h2>
+      <p class="ticket-desc">
+        探索八大等角 3D 車廂，找回乘客遺落的記憶，修復時間機械。<br />
+        在列車抵達終點站前，你收集的線索與選擇將決定最終命運：
+      </p>
+
+      <div class="endings-grid">
+        <div class="ending-box">
+          <h3>結局 A｜黎明歸來</h3>
+          <p>成功修復列車並找回所有記憶，列車駛抵真正的終點站，幽靈乘客終於獲得解脫。</p>
+        </div>
+        <div class="ending-box">
+          <h3>結局 B｜永恆旅程</h3>
+          <p>揭開自己與列車的特殊淵源，選擇接下懷錶成為新任列車長，繼續航行於午夜之間。</p>
+        </div>
+        <div class="ending-box">
+          <h3>結局 C｜最後一張車票</h3>
+          <p>直面整趟旅程背後屬於自己的過去，在被遺忘的真相前決定是否離開這個世界。</p>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid" aria-label="開場劇照畫廊"></div>
+
+      <div class="finale-actions">
+        <a class="board-btn link-btn" href="game.html">登上列車・進入正式遊戲 ▶</a>
+        <button id="replayBtn" class="ctrl-btn" type="button">↻ 重播開場介紹</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="intro-audio.js"></script>
+  <script src="intro.js"></script>
+</body>
+</html>

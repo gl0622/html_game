@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《最後一班幽靈列車》The Last Ghost Train — 等角 3D 冒險解謎</title>
+  <link rel="stylesheet" href="game.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="game-shell">
+    <!-- 上方 HUD：車廂名稱、時間、快捷切換、系統功能 -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <a class="back-intro-link" href="index.html" title="返回開場介紹">◀ 開場</a>
+        <div>
+          <div id="hudSceneTitle" class="scene-title">場景 1｜午夜廢棄車站</div>
+          <div class="scene-sub">Isometric 3D · Unified Game State Engine</div>
+        </div>
+      </div>
+
+      <nav id="sceneNav" class="scene-nav" aria-label="車廂場景切換"></nav>
+
+      <div class="top-actions">
+        <span id="hudClockBadge" class="clock-badge">23:59</span>
+        <button id="resetCamBtn" class="sys-btn" type="button" title="重置等角視角">⌖ 視角</button>
+        <button id="saveBtn" class="sys-btn" type="button">💾 存檔</button>
+        <button id="loadBtn" class="sys-btn" type="button">📂 讀檔</button>
+        <button id="resetBtn" class="sys-btn danger" type="button">↺ 重置</button>
+        <button id="muteBtn" class="sys-btn" type="button">🔊 音效</button>
+        <button id="debugBtn" class="sys-btn" type="button">🧪 狀態除錯</button>
+      </div>
+    </header>
+
+    <!-- 中央主要佈局：左背包 / 中 3D 場景 / 右任務線索 -->
+    <main class="main-grid">
+      <!-- 左側：物品背包 -->
+      <aside class="side-panel left-panel">
+        <div class="panel-header">
+          <h2>物品背包</h2>
+          <button id="combineToggleBtn" class="mini-btn" type="button">🔧 組合道具</button>
+        </div>
+        <div id="combineHint" class="combine-hint">點選道具可標記使用或查看說明</div>
+        <div id="inventoryList" class="inventory-list"></div>
+      </aside>
+
+      <!-- 中央：等角 3D WebGL 畫布 -->
+      <section class="viewport-wrap">
+        <div id="sceneViewport" class="scene-viewport"></div>
+        <div class="viewport-hint">左鍵點擊物件互動｜右鍵拖曳平移｜滾輪縮放</div>
+        <div id="hoverTooltip" class="hover-tooltip hidden"></div>
+      </section>
+
+      <!-- 右側：任務、線索與乘客記憶 -->
+      <aside class="side-panel right-panel">
+        <div class="panel-section">
+          <div class="panel-header"><h2>目前任務</h2></div>
+          <div id="questList" class="quest-list"></div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-header"><h2>線索紀錄</h2></div>
+          <div id="clueList" class="clue-list"></div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-header"><h2>乘客記憶</h2></div>
+          <div id="memoryStatus" class="memory-status"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 下方：物件描述、人物對話與動態互動選單 -->
+    <footer class="bottom-dialog">
+      <div class="dialog-content">
+        <div id="dialogSpeaker" class="dialog-speaker">午夜廢棄車站</div>
+        <p id="dialogText" class="dialog-text"></p>
+      </div>
+      <div id="actionButtons" class="action-buttons"></div>
+    </footer>
+  </div>
+
+  <!-- 解謎互動彈窗 -->
+  <div id="puzzleModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="puzzleModalTitle">機關解謎</h3>
+        <button id="puzzleModalCloseBtn" class="mini-btn" type="button">✕ 關閉</button>
+      </div>
+      <div id="puzzleModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 開發模式狀態驗證與 Debug Log 面板 -->
+  <div id="debugModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3>統一遊戲狀態驗證與 Debug Log</h3>
+        <button id="debugCloseBtn" class="mini-btn" type="button">✕ 關閉</button>
+      </div>
+      <div class="debug-toolbar">
+        <span id="debugValidatorStatus" class="validator-badge pass">檢查中</span>
+        <div style="display:flex;gap:8px;">
+          <button id="debugToggleLogBtn" class="mini-btn" type="button">Debug Log：開啟</button>
+          <button id="debugRunValidateBtn" class="mini-btn" type="button">立即驗證一致性</button>
+        </div>
+      </div>
+      <pre id="debugLogs" class="debug-logs"></pre>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
