@@ -1203,7 +1203,7 @@ const LaserSystem = {
   },
 
   fire(x, y) {
-    if (this.active.length >= 12) return;
+    if (this.active.length >= 12) return false;
 
     // Find nearest enemy
     const enemies = EnemySystem.getActive().filter(e => e.active);
@@ -1219,7 +1219,7 @@ const LaserSystem = {
       const d = Math.hypot(boss.x - x, boss.y - y);
       if (d < bestDist) { bestDist = d; target = boss; }
     }
-    if (!target) return;
+    if (!target) return false;
 
     let l = this.pool.pop() || { sx: 0, sy: 0, ex: 0, ey: 0, dmg: 0, life: 0, maxLife: 0, active: false };
     l.sx = x;
@@ -1244,6 +1244,7 @@ const LaserSystem = {
       }
     }
     ParticleSystem.spawnHit(target.x, target.y, 4);
+    return true;
   },
 
   update(dt) {
@@ -1698,6 +1699,7 @@ const BossSystem = {
         this.glowPhase = 0;
         this.glowTimer = 0;
         this.glowDuration = 0.8;
+        AudioSystem.playBossCharge();
       }
     }
 
@@ -1714,6 +1716,7 @@ const BossSystem = {
         this.isFiring = true;
         this.fireTimer = 0;
         this.fireAngle = 0;
+        AudioSystem.playBossFire();
       }
     }
 
@@ -1743,6 +1746,7 @@ const BossSystem = {
     const b = this.boss;
     const cx = b.x;
     const cy = b.y + b.h / 2;
+    AudioSystem.playBossShoot();
 
     switch (this.patternIndex % 4) {
       case 0: // Straight spread
@@ -2130,6 +2134,7 @@ const EnemyBulletSystem = {
 
   _onEnemyShoot(data) {
     // Data-driven patterns per enemy type: straight / spread / aimed / homing
+    AudioSystem.playEnemyShoot();
     const speed = CONFIG.ENEMY_BULLET_SPEED;
     switch (data.type) {
       case 'SINE':
@@ -2915,6 +2920,8 @@ const ScoreSystem = {
 const UISystem = {
   menuSelected: 0, // 0=Start, 1=HowToPlay
   howToPlayPage: 0,
+  muteButton: { x: CONFIG.LOGICAL_WIDTH - 36, y: CONFIG.LOGICAL_HEIGHT - 38, r: 24 },
+  _lastMuteToggle: 0,
 
   init() {
     EventBus.on('playerDied', () => { GameState = 'GAMEOVER'; });
@@ -2948,6 +2955,12 @@ const UISystem = {
     const mx = (e.clientX - rect.left) / scaleX;
     const my = (e.clientY - rect.top) / scaleX;
 
+    // Sound toggle button is available on every screen
+    if (this._isMuteButton(mx, my)) {
+      this._handleMuteButton();
+      return;
+    }
+
     if (GameState === 'MENU') {
       this._checkMenuButton(mx, my);
     } else if (GameState === 'SHIP_SELECT') {
@@ -2956,15 +2969,38 @@ const UISystem = {
       this._checkRestartButton(mx, my);
     } else if (GameState === 'PLAYING') {
       // Tap only (not drag) pauses the game
-      if (!InputSystem.wasLastDrag()) GameState = 'PAUSE';
+      if (!InputSystem.wasLastDrag()) {
+        AudioSystem.playPause();
+        GameState = 'PAUSE';
+        AudioSystem.syncGameState(GameState);
+      }
     } else if (GameState === 'PAUSE') {
       this._checkPauseButton(mx, my);
     }
   },
 
+  _isMuteButton(mx, my) {
+    const b = this.muteButton;
+    return Math.hypot(mx - b.x, my - b.y) <= b.r + 4;
+  },
+
+  _handleMuteButton() {
+    const now = performance.now();
+    if (now - this._lastMuteToggle < 250) return;
+    this._lastMuteToggle = now;
+    this._toggleMute();
+  },
+
+  _toggleMute() {
+    if (!AudioSystem.muted) AudioSystem.playClick();
+    AudioSystem.toggleMute();
+    if (!AudioSystem.muted) AudioSystem.playClick();
+  },
+
   _checkMenuButton(mx, my) {
     const cx = CONFIG.LOGICAL_WIDTH / 2;
     if (mx > cx - 100 && mx < cx + 100 && my > 615 && my < 675) {
+      AudioSystem.playClick();
       GameState = 'SHIP_SELECT';
     }
   },
@@ -2987,6 +3023,7 @@ const UISystem = {
     
     // Back button
     if (mx > cx - 100 && mx < cx + 100 && my > 780 && my < 840) {
+      AudioSystem.playClick();
       GameState = 'MENU';
     }
   },
@@ -3001,9 +3038,13 @@ const UISystem = {
   _checkPauseButton(mx, my) {
     const cx = CONFIG.LOGICAL_WIDTH / 2;
     if (mx > cx - 100 && mx < cx + 100 && my > 400 && my < 460) {
+      AudioSystem.playClick();
       GameState = 'PLAYING';
+      AudioSystem.syncGameState(GameState);
     } else if (mx > cx - 100 && mx < cx + 100 && my > 470 && my < 530) {
+      AudioSystem.playClick();
       GameState = 'MENU';
+      AudioSystem.syncGameState(GameState);
     }
   },
 
@@ -3023,6 +3064,8 @@ const UISystem = {
     CameraSystem.shake(0, 0);
     GameState = 'PLAYING';
     WaveSystem.start();
+    AudioSystem.playStart();
+    AudioSystem.playBGM();
   },
 
   render() {
@@ -3041,6 +3084,58 @@ const UISystem = {
       case 'VICTORY': this._renderVictory(); break;
     }
 
+    this._renderMuteButton(ctx);
+    ctx.restore();
+  },
+
+  _renderMuteButton(ctx) {
+    const b = this.muteButton;
+    const muted = AudioSystem.muted;
+    ctx.save();
+    ctx.translate(b.x, b.y);
+
+    // Button background
+    ctx.fillStyle = muted ? 'rgba(244,67,54,0.28)' : 'rgba(0,0,0,0.50)';
+    ctx.strokeStyle = muted ? 'rgba(255,138,128,0.9)' : 'rgba(79,195,247,0.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Speaker body
+    ctx.fillStyle = muted ? '#ff8a80' : '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(-11, -4);
+    ctx.lineTo(-6, -4);
+    ctx.lineTo(0, -10);
+    ctx.lineTo(0, 10);
+    ctx.lineTo(-6, 4);
+    ctx.lineTo(-11, 4);
+    ctx.closePath();
+    ctx.fill();
+
+    if (muted) {
+      // Red X
+      ctx.strokeStyle = '#ff5252';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(5, -6); ctx.lineTo(13, 6);
+      ctx.moveTo(13, -6); ctx.lineTo(5, 6);
+      ctx.stroke();
+    } else {
+      // Sound waves
+      ctx.strokeStyle = '#4fc3f7';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(2, 0, 6, -Math.PI * 0.25, Math.PI * 0.25);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(2, 0, 12, -Math.PI * 0.25, Math.PI * 0.25);
+      ctx.stroke();
+    }
     ctx.restore();
   },
 
@@ -3133,6 +3228,7 @@ const UISystem = {
     ctx.font = '22px monospace';
     ctx.fillText('Tap screen to pause during game', cx, 790);
     ctx.fillText('Arrow keys / WASD on desktop', cx, 815);
+    ctx.fillText('Tap speaker or press M for sound', cx, 840);
   },
 
   _renderShipSelect() {
@@ -3452,34 +3548,627 @@ const UISystem = {
 
 <!-- ===== AudioSystem ===== -->
 <script>
-// utils/audioSystem.js - Placeholder for Web Audio API
+// utils/audioSystem.js - Procedural Web Audio API engine (SFX + BGM, zero assets)
 const AudioSystem = {
   ctx: null,
+  master: null,
+  sfxBus: null,
+  bgmBus: null,
+  noiseBuffer: null,
   enabled: false,
+  muted: false,
+
+  _initialized: false,
+  _eventsBound: false,
+  _lastGameState: null,
+  _lastPlayTimes: Object.create(null),
+  _bgmWanted: false,
+  _bgmTimer: null,
+  _bgmStep: 0,
+  _bgmNextTime: 0,
+  _bgmSession: null,
+
+  _MUTE_KEY: 'spaceShooter_muted',
+  _MASTER_VOLUME: 0.85,
 
   init() {
-    // Placeholder: Web Audio API integration point
+    if (this._initialized) return;
+    this._initialized = true;
+    this.muted = this._loadMutedPreference();
+    this._bindEvents();
+
     try {
-      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) { this.enabled = false; return; }
+
+      const ctx = new AudioCtor();
+      this.ctx = ctx;
+
+      this.master = ctx.createGain();
+      this.master.gain.value = this.muted ? 0 : this._MASTER_VOLUME;
+
+      const compressor = ctx.createDynamicsCompressor();
+      if (compressor.threshold) compressor.threshold.value = -16;
+      if (compressor.knee) compressor.knee.value = 18;
+      if (compressor.ratio) compressor.ratio.value = 5;
+      if (compressor.attack) compressor.attack.value = 0.003;
+      if (compressor.release) compressor.release.value = 0.22;
+      this.master.connect(compressor);
+      compressor.connect(ctx.destination);
+
+      this.sfxBus = ctx.createGain();
+      this.sfxBus.gain.value = 1.05;
+      this.sfxBus.connect(this.master);
+
+      this.bgmBus = ctx.createGain();
+      this.bgmBus.gain.value = 0.48;
+      this.bgmBus.connect(this.master);
+
+      const len = Math.floor(ctx.sampleRate * 2);
+      this.noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = this.noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
       this.enabled = true;
+      ctx.onstatechange = () => {
+        if (ctx.state === 'running') this._onContextRunning();
+        else this._stopBgmScheduler();
+      };
+      if (ctx.state === 'running') this._onContextRunning();
     } catch (e) {
       this.enabled = false;
+      this.ctx = null;
     }
+  },
+
+  _loadMutedPreference() {
+    try { return localStorage.getItem(this._MUTE_KEY) === '1'; } catch (e) { return false; }
+  },
+
+  _bindEvents() {
+    if (this._eventsBound) return;
+    this._eventsBound = true;
+    EventBus.on('playerHit', () => this.playHit());
+    EventBus.on('playerShieldBroken', () => this.playShieldBreak());
+    EventBus.on('playerDied', () => { this.stopBGM(); this.playPlayerDeath(); });
+    EventBus.on('playerPowerUp', () => this.playPowerUp());
+    EventBus.on('enemyDestroyed', () => this.playExplosion());
+    EventBus.on('bossSpawned', () => this.playBossSpawn());
+    EventBus.on('bossPhaseChange', () => this.playBossPhase());
+    EventBus.on('bossDefeated', () => this.playBossDefeated());
+    EventBus.on('waveTransition', (data) => {
+      if (!data || data.isBoss || data.wave <= 1) return;
+      this.playWaveStart();
+    });
+    EventBus.on('waveCleared', () => this.playWaveClear());
+    EventBus.on('gameVictory', () => { this.stopBGM(); this.playVictory(); });
   },
 
   resume() {
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
+    if (!this.ctx) return;
+    if (this.ctx.state === 'suspended') {
+      try {
+        const p = this.ctx.resume();
+        if (p && typeof p.then === 'function') p.then(() => this._onContextRunning()).catch(() => {});
+      } catch (e) { /* ignore */ }
+    } else if (this.ctx.state === 'running') {
+      this._onContextRunning();
     }
   },
 
-  playShoot() { /* TODO: Web Audio API */ },
-  playExplosion() { /* TODO: Web Audio API */ },
-  playPowerUp() { /* TODO: Web Audio API */ },
-  playHit() { /* TODO: Web Audio API */ },
-  playBossPhase() { /* TODO: Web Audio API */ },
-  playBGM() { /* TODO: Web Audio API */ },
-  stopBGM() { /* TODO: Web Audio API */ }
+  _onContextRunning() {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    if (this._bgmWanted && !this.muted) this._startBgmScheduler();
+  },
+
+  toggleMute() {
+    this.muted = !this.muted;
+    try { localStorage.setItem(this._MUTE_KEY, this.muted ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (this.ctx && this.master) {
+      const now = this.ctx.currentTime;
+      try {
+        this.master.gain.cancelScheduledValues(now);
+        this.master.gain.setTargetAtTime(this.muted ? 0 : this._MASTER_VOLUME, now, 0.012);
+      } catch (e) {
+        this.master.gain.value = this.muted ? 0 : this._MASTER_VOLUME;
+      }
+    }
+    if (this.muted) this._stopBgmScheduler();
+    else if (this._bgmWanted) { this.resume(); this._startBgmScheduler(); }
+    return this.muted;
+  },
+
+  syncGameState(state) {
+    if (state === this._lastGameState) return;
+    this._lastGameState = state;
+    if (state === 'PLAYING') this.playBGM();
+    else this.stopBGM();
+  },
+
+  _canPlay() {
+    return !!(this.enabled && this.ctx && !this.muted && this.sfxBus && this.ctx.state === 'running');
+  },
+
+  _throttled(key, minInterval) {
+    if (!this.ctx) return true;
+    const now = this.ctx.currentTime;
+    const last = this._lastPlayTimes[key];
+    if (last !== undefined && now - last < minInterval) return true;
+    this._lastPlayTimes[key] = now;
+    return false;
+  },
+
+  _midi(note) {
+    return 440 * Math.pow(2, (note - 69) / 12);
+  },
+
+  // ---------- Low-level synthesis primitives ----------
+  _tone(when, opts) {
+    if (!this.ctx || !opts) return;
+    const ctx = this.ctx;
+    try {
+      const duration = Math.max(0.02, opts.duration || 0.1);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = opts.type || 'sine';
+
+      const f0 = Math.max(20, opts.freq || 440);
+      const f1 = opts.freqEnd ? Math.max(20, opts.freqEnd) : 0;
+      osc.frequency.setValueAtTime(f0, when);
+      if (f1 && f1 !== f0) {
+        if (opts.linear) osc.frequency.linearRampToValueAtTime(f1, when + duration);
+        else osc.frequency.exponentialRampToValueAtTime(f1, when + duration);
+      }
+      if (opts.detune) osc.detune.setValueAtTime(opts.detune, when);
+
+      const peak = Math.max(0.0001, opts.volume === undefined ? 0.1 : opts.volume);
+      const attack = Math.max(0.001, Math.min(opts.attack === undefined ? 0.005 : opts.attack, duration * 0.6));
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(peak, when + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+      // Optional FM modulator for metallic / electronic timbres
+      let mod = null;
+      let modGain = null;
+      if (opts.fmFreq && opts.fmDepth) {
+        mod = ctx.createOscillator();
+        mod.type = opts.fmType || 'sine';
+        mod.frequency.setValueAtTime(Math.max(20, opts.fmFreq), when);
+        if (opts.fmFreqEnd) {
+          mod.frequency.exponentialRampToValueAtTime(Math.max(20, opts.fmFreqEnd), when + duration);
+        }
+        modGain = ctx.createGain();
+        modGain.gain.setValueAtTime(Math.max(0.01, opts.fmDepth), when);
+        if (opts.fmDepthEnd !== undefined) {
+          modGain.gain.exponentialRampToValueAtTime(Math.max(0.01, opts.fmDepthEnd), when + duration);
+        }
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+      }
+
+      let filter = null;
+      if (opts.filterType) {
+        filter = ctx.createBiquadFilter();
+        filter.type = opts.filterType;
+        filter.Q.value = opts.q === undefined ? 0.8 : opts.q;
+        filter.frequency.setValueAtTime(Math.max(20, opts.filterFreq || 1200), when);
+        if (opts.filterFreqEnd) {
+          filter.frequency.exponentialRampToValueAtTime(Math.max(20, opts.filterFreqEnd), when + duration);
+        }
+        osc.connect(filter);
+        filter.connect(gain);
+      } else {
+        osc.connect(gain);
+      }
+
+      gain.connect(opts.bus || this.sfxBus);
+      osc.start(when);
+      osc.stop(when + duration + 0.03);
+      if (mod) {
+        mod.start(when);
+        mod.stop(when + duration + 0.03);
+      }
+      osc.onended = () => {
+        try { osc.disconnect(); if (filter) filter.disconnect(); if (mod) mod.disconnect(); if (modGain) modGain.disconnect(); gain.disconnect(); } catch (e) { /* ignore */ }
+      };
+    } catch (e) { /* ignore audio errors */ }
+  },
+
+  _noise(when, opts) {
+    if (!this.ctx || !this.noiseBuffer || !opts) return;
+    const ctx = this.ctx;
+    try {
+      const duration = Math.max(0.02, opts.duration || 0.2);
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = opts.filterType || 'lowpass';
+      filter.Q.value = opts.q === undefined ? 0.8 : opts.q;
+      filter.frequency.setValueAtTime(Math.max(20, opts.freq || 1500), when);
+      if (opts.freqEnd) {
+        filter.frequency.exponentialRampToValueAtTime(Math.max(20, opts.freqEnd), when + duration);
+      }
+
+      const gain = ctx.createGain();
+      const peak = Math.max(0.0001, opts.volume === undefined ? 0.1 : opts.volume);
+      const attack = Math.max(0.001, Math.min(opts.attack === undefined ? 0.004 : opts.attack, duration * 0.5));
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(peak, when + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(opts.bus || this.sfxBus);
+      src.start(when, Math.random() * Math.max(0, this.noiseBuffer.duration - 0.1));
+      src.stop(when + duration + 0.04);
+      src.onended = () => {
+        try { src.disconnect(); filter.disconnect(); gain.disconnect(); } catch (e) { /* ignore */ }
+      };
+    } catch (e) { /* ignore audio errors */ }
+  },
+
+  // ---------- Sound effects ----------
+  playShoot() {
+    if (!this._canPlay() || this._throttled('shoot', 0.05)) return;
+    const t = this.ctx.currentTime + 0.001;
+    const p = 0.94 + Math.random() * 0.12;
+    this._tone(t, { type: 'triangle', freq: 1180 * p, freqEnd: 420 * p, duration: 0.09, volume: 0.115, attack: 0.003, filterType: 'lowpass', filterFreq: 3400, q: 0.7 });
+    this._tone(t, { type: 'square', freq: 720 * p, freqEnd: 280 * p, duration: 0.06, volume: 0.04, attack: 0.002, filterType: 'lowpass', filterFreq: 1900 });
+  },
+
+  playLaser() {
+    if (!this._canPlay() || this._throttled('laser', 0.045)) return;
+    const t = this.ctx.currentTime + 0.001;
+    const p = 0.95 + Math.random() * 0.1;
+    // Bright leading "pew" transient
+    this._tone(t, { type: 'sine', freq: 3600 * p, freqEnd: 1500 * p, duration: 0.055, volume: 0.06, attack: 0.001 });
+    // Resonant synth sweep: main laser body (classic sci-fi zap)
+    this._tone(t, { type: 'sawtooth', freq: 2500 * p, freqEnd: 310 * p, duration: 0.17, volume: 0.085, attack: 0.002, filterType: 'lowpass', filterFreq: 6400, filterFreqEnd: 620, q: 5.5 });
+    // Square layer for a digital edge
+    this._tone(t, { type: 'square', freq: 1250 * p, freqEnd: 170 * p, duration: 0.13, volume: 0.038, attack: 0.002, filterType: 'bandpass', filterFreq: 2600, filterFreqEnd: 520, q: 2.4 });
+    // FM metallic shimmer -> electronic / tech character
+    this._tone(t, { type: 'triangle', freq: 1900 * p, freqEnd: 420 * p, duration: 0.15, volume: 0.05, attack: 0.002, fmFreq: 210 * p, fmFreqEnd: 95 * p, fmDepth: 760 * p, fmDepthEnd: 30 });
+    // Ionized air tail
+    this._noise(t, { duration: 0.1, volume: 0.026, filterType: 'highpass', freq: 4200, q: 0.8, attack: 0.002 });
+  },
+
+  playMissile() {
+    if (!this._canPlay() || this._throttled('missile', 0.06)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._noise(t, { duration: 0.28, volume: 0.075, filterType: 'bandpass', freq: 380, freqEnd: 1900, q: 1.1, attack: 0.02 });
+    this._tone(t, { type: 'triangle', freq: 170, freqEnd: 500, duration: 0.22, volume: 0.065, attack: 0.006 });
+    this._tone(t, { type: 'sine', freq: 95, freqEnd: 55, duration: 0.16, volume: 0.085, attack: 0.004 });
+  },
+
+  playEnemyShoot() {
+    if (!this._canPlay() || this._throttled('enemyShoot', 0.075)) return;
+    const t = this.ctx.currentTime + 0.001;
+    const p = 0.9 + Math.random() * 0.2;
+    this._tone(t, { type: 'square', freq: 310 * p, freqEnd: 140 * p, duration: 0.13, volume: 0.045, attack: 0.003, filterType: 'lowpass', filterFreq: 1100 });
+    this._tone(t, { type: 'triangle', freq: 540 * p, freqEnd: 260 * p, duration: 0.1, volume: 0.035, attack: 0.002 });
+  },
+
+  playBossShoot() {
+    if (!this._canPlay() || this._throttled('bossShoot', 0.11)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'sawtooth', freq: 240, freqEnd: 82, duration: 0.26, volume: 0.07, attack: 0.004, filterType: 'lowpass', filterFreq: 950, q: 1 });
+    this._tone(t, { type: 'square', freq: 120, freqEnd: 58, duration: 0.22, volume: 0.038, attack: 0.004, filterType: 'lowpass', filterFreq: 500 });
+  },
+
+  playBossCharge() {
+    if (!this._canPlay() || this._throttled('bossCharge', 0.2)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'sawtooth', freq: 75, freqEnd: 480, linear: true, duration: 0.8, volume: 0.06, attack: 0.25, filterType: 'lowpass', filterFreq: 900, filterFreqEnd: 2600, q: 1.4 });
+    this._tone(t, { type: 'sine', freq: 180, freqEnd: 860, linear: true, duration: 0.8, volume: 0.05, attack: 0.3 });
+  },
+
+  playBossFire() {
+    if (!this._canPlay() || this._throttled('bossFire', 0.2)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._noise(t, { duration: 0.55, volume: 0.11, filterType: 'lowpass', freq: 4200, freqEnd: 220, q: 0.9, attack: 0.004 });
+    this._tone(t, { type: 'sawtooth', freq: 190, freqEnd: 44, duration: 0.55, volume: 0.09, attack: 0.004, filterType: 'lowpass', filterFreq: 850, filterFreqEnd: 240, q: 1.1 });
+    this._tone(t, { type: 'triangle', freq: 620, freqEnd: 150, duration: 0.32, volume: 0.045, attack: 0.003 });
+  },
+
+  _boom(when, power, withTone) {
+    const p = Math.max(0.2, power || 1);
+    this._noise(when, { duration: 0.36 + 0.14 * p, volume: 0.2 * p, filterType: 'lowpass', freq: 1800 + 500 * p, freqEnd: 95, q: 0.8, attack: 0.003 });
+    this._tone(when, { type: 'sine', freq: 150 + 15 * p, freqEnd: 38, duration: 0.3 + 0.1 * p, volume: 0.2 * p, attack: 0.002 });
+    if (withTone !== false) {
+      this._tone(when, { type: 'square', freq: 92, freqEnd: 36, duration: 0.16, volume: 0.055 * p, attack: 0.002, filterType: 'lowpass', filterFreq: 420 });
+    }
+  },
+
+  playExplosion() {
+    if (!this._canPlay() || this._throttled('explosion', 0.045)) return;
+    const t = this.ctx.currentTime + 0.001 + Math.random() * 0.008;
+    this._boom(t, 0.76);
+    this._noise(t, { duration: 0.1, volume: 0.05, filterType: 'highpass', freq: 1600, q: 0.7 });
+  },
+
+  playBossDefeated() {
+    if (!this._canPlay()) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._boom(t, 1.15);
+    this._boom(t + 0.16, 0.9);
+    this._boom(t + 0.34, 1.15);
+    this._tone(t + 0.04, { type: 'sine', freq: 78, freqEnd: 27, duration: 1.05, volume: 0.24, attack: 0.02 });
+    this._noise(t + 0.08, { duration: 1.0, volume: 0.12, filterType: 'lowpass', freq: 1300, freqEnd: 70, q: 0.8, attack: 0.03 });
+    this._tone(t, { type: 'sawtooth', freq: 460, freqEnd: 52, duration: 0.75, volume: 0.09, attack: 0.005, filterType: 'lowpass', filterFreq: 900, filterFreqEnd: 240, q: 1 });
+    this._tone(t + 0.45, { type: 'triangle', freq: 1175, freqEnd: 1568, duration: 0.15, volume: 0.06, attack: 0.005 });
+    this._tone(t + 0.58, { type: 'triangle', freq: 1568, freqEnd: 2093, duration: 0.22, volume: 0.055, attack: 0.005 });
+  },
+
+  playHit() {
+    if (!this._canPlay() || this._throttled('hit', 0.05)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'sawtooth', freq: 280, freqEnd: 68, duration: 0.28, volume: 0.14, attack: 0.003, filterType: 'lowpass', filterFreq: 1300, filterFreqEnd: 420, q: 1.1 });
+    this._noise(t, { duration: 0.2, volume: 0.11, filterType: 'bandpass', freq: 1500, freqEnd: 320, q: 0.9 });
+    this._tone(t, { type: 'square', freq: 95, freqEnd: 44, duration: 0.2, volume: 0.075, attack: 0.002, filterType: 'lowpass', filterFreq: 500 });
+  },
+
+  playShieldBreak() {
+    if (!this._canPlay() || this._throttled('shieldBreak', 0.1)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'triangle', freq: 1100, freqEnd: 170, duration: 0.34, volume: 0.105, attack: 0.003 });
+    this._tone(t, { type: 'square', freq: 1500, freqEnd: 320, duration: 0.2, volume: 0.04, attack: 0.002, filterType: 'lowpass', filterFreq: 2600 });
+    this._noise(t, { duration: 0.3, volume: 0.09, filterType: 'highpass', freq: 2600, freqEnd: 600, q: 0.8 });
+    this._tone(t, { type: 'sine', freq: 120, freqEnd: 48, duration: 0.24, volume: 0.11, attack: 0.003 });
+  },
+
+  playPowerUp() {
+    if (!this._canPlay() || this._throttled('powerUp', 0.08)) return;
+    const t = this.ctx.currentTime + 0.01;
+    const notes = [72, 76, 79, 84];
+    for (let i = 0; i < notes.length; i++) {
+      const at = t + i * 0.055;
+      const f = this._midi(notes[i]);
+      this._tone(at, { type: 'triangle', freq: f, duration: 0.16, volume: 0.11, attack: 0.004 });
+      this._tone(at, { type: 'square', freq: f * 2, duration: 0.09, volume: 0.026, attack: 0.003, filterType: 'lowpass', filterFreq: 3200 });
+    }
+    this._noise(t, { duration: 0.28, volume: 0.03, filterType: 'highpass', freq: 5000, q: 0.7, attack: 0.03 });
+  },
+
+  playBossSpawn() {
+    if (!this._canPlay() || this._throttled('bossSpawn', 0.5)) return;
+    const t = this.ctx.currentTime + 0.01;
+    for (let i = 0; i < 3; i++) {
+      const at = t + i * 0.3;
+      const up = i % 2 === 0;
+      this._tone(at, { type: 'sawtooth', freq: up ? 349 : 523, freqEnd: up ? 523 : 349, duration: 0.26, volume: 0.075, attack: 0.02, filterType: 'lowpass', filterFreq: 1500, q: 1 });
+    }
+    this._tone(t, { type: 'sawtooth', freq: 58, duration: 0.95, volume: 0.09, attack: 0.05, filterType: 'lowpass', filterFreq: 320 });
+    this._noise(t, { duration: 0.9, volume: 0.035, filterType: 'bandpass', freq: 180, freqEnd: 420, q: 1.4, attack: 0.08 });
+  },
+
+  playBossPhase() {
+    if (!this._canPlay() || this._throttled('bossPhase', 0.3)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'sawtooth', freq: 110, freqEnd: 440, linear: true, duration: 0.65, volume: 0.09, attack: 0.04, filterType: 'lowpass', filterFreq: 600, filterFreqEnd: 2400, q: 1.3 });
+    this._tone(t + 0.1, { type: 'square', freq: 440, freqEnd: 880, linear: true, duration: 0.4, volume: 0.045, attack: 0.02, filterType: 'lowpass', filterFreq: 2600 });
+    this._noise(t, { duration: 0.65, volume: 0.075, filterType: 'bandpass', freq: 220, freqEnd: 3200, q: 1.1, attack: 0.05 });
+    this._boom(t, 0.9);
+  },
+
+  playWaveStart() {
+    if (!this._canPlay() || this._throttled('waveStart', 0.2)) return;
+    const t = this.ctx.currentTime + 0.01;
+    this._tone(t, { type: 'triangle', freq: this._midi(76), duration: 0.16, volume: 0.09, attack: 0.004 });
+    this._tone(t + 0.085, { type: 'triangle', freq: this._midi(81), duration: 0.2, volume: 0.095, attack: 0.004 });
+    this._tone(t + 0.085, { type: 'square', freq: this._midi(93), duration: 0.1, volume: 0.022, attack: 0.003, filterType: 'lowpass', filterFreq: 3000 });
+  },
+
+  playWaveClear() {
+    if (!this._canPlay() || this._throttled('waveClear', 0.25)) return;
+    const t = this.ctx.currentTime + 0.01;
+    const notes = [64, 67, 71, 76];
+    for (let i = 0; i < notes.length; i++) {
+      const at = t + i * 0.085;
+      const f = this._midi(notes[i]);
+      this._tone(at, { type: 'triangle', freq: f, duration: i === notes.length - 1 ? 0.34 : 0.16, volume: 0.1, attack: 0.004 });
+      this._tone(at, { type: 'sine', freq: f * 2, duration: 0.14, volume: 0.028, attack: 0.004 });
+    }
+  },
+
+  playStart() {
+    if (!this._canPlay()) return;
+    const t = this.ctx.currentTime + 0.01;
+    const notes = [72, 76, 79, 84];
+    for (let i = 0; i < notes.length; i++) {
+      const at = t + i * 0.06;
+      const f = this._midi(notes[i]);
+      this._tone(at, { type: 'triangle', freq: f, duration: 0.16, volume: 0.105, attack: 0.004 });
+      this._tone(at, { type: 'sine', freq: f * 2, duration: 0.12, volume: 0.032, attack: 0.004 });
+    }
+    this._noise(t, { duration: 0.32, volume: 0.035, filterType: 'bandpass', freq: 700, freqEnd: 3600, q: 1, attack: 0.05 });
+  },
+
+  playClick() {
+    if (!this._canPlay() || this._throttled('click', 0.03)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'triangle', freq: 880, freqEnd: 620, duration: 0.07, volume: 0.075, attack: 0.003 });
+    this._tone(t, { type: 'square', freq: 1320, freqEnd: 990, duration: 0.045, volume: 0.02, attack: 0.002, filterType: 'lowpass', filterFreq: 2800 });
+  },
+
+  playPause() {
+    if (!this._canPlay() || this._throttled('pause', 0.08)) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._tone(t, { type: 'triangle', freq: 760, freqEnd: 460, duration: 0.12, volume: 0.075, attack: 0.004 });
+    this._tone(t + 0.06, { type: 'sine', freq: 520, freqEnd: 340, duration: 0.14, volume: 0.055, attack: 0.004 });
+  },
+
+  playPlayerDeath() {
+    if (!this._canPlay()) return;
+    const t = this.ctx.currentTime + 0.001;
+    this._boom(t, 1.15);
+    this._boom(t + 0.18, 0.9);
+    this._tone(t, { type: 'sawtooth', freq: 420, freqEnd: 32, duration: 0.9, volume: 0.13, attack: 0.005, filterType: 'lowpass', filterFreq: 1100, filterFreqEnd: 180, q: 1.1 });
+    this._noise(t + 0.05, { duration: 0.8, volume: 0.11, filterType: 'lowpass', freq: 1600, freqEnd: 80, q: 0.8, attack: 0.02 });
+    const melody = [[69, 0.22], [65, 0.22], [62, 0.24], [57, 0.55]];
+    let at = t + 0.42;
+    for (let i = 0; i < melody.length; i++) {
+      const f = this._midi(melody[i][0]);
+      const dur = melody[i][1];
+      this._tone(at, { type: 'triangle', freq: f, duration: dur + 0.08, volume: 0.09, attack: 0.012 });
+      this._tone(at, { type: 'triangle', freq: f / 2, duration: dur + 0.08, volume: 0.035, attack: 0.012 });
+      at += dur * 0.9;
+    }
+  },
+
+  playVictory() {
+    if (!this._canPlay()) return;
+    const t = this.ctx.currentTime + 0.01;
+    const melody = [[72, 0.14], [76, 0.14], [79, 0.14], [84, 0.24], [79, 0.14], [84, 0.14], [88, 0.38]];
+    let at = t;
+    for (let i = 0; i < melody.length; i++) {
+      const f = this._midi(melody[i][0]);
+      const dur = melody[i][1];
+      this._tone(at, { type: 'triangle', freq: f, duration: dur + 0.1, volume: 0.12, attack: 0.005 });
+      this._tone(at, { type: 'square', freq: f * 2, duration: dur * 0.7, volume: 0.028, attack: 0.004, filterType: 'lowpass', filterFreq: 3400 });
+      this._tone(at, { type: 'sine', freq: f / 2, duration: dur + 0.1, volume: 0.045, attack: 0.006 });
+      at += dur;
+    }
+    const chord = [60, 64, 67, 72, 76];
+    for (const m of chord) {
+      this._tone(at, { type: 'triangle', freq: this._midi(m), duration: 0.8, volume: 0.065, attack: 0.02 });
+      this._tone(at, { type: 'sine', freq: this._midi(m + 12), duration: 0.65, volume: 0.025, attack: 0.02 });
+    }
+    this._tone(at, { type: 'sine', freq: this._midi(36), duration: 0.85, volume: 0.11, attack: 0.02 });
+    this._noise(t + 0.2, { duration: 0.95, volume: 0.035, filterType: 'highpass', freq: 4500, q: 0.7, attack: 0.15 });
+  },
+
+  // ---------- BGM (procedural A-minor synthwave loop) ----------
+  _bgmBars: [
+    { bass: 45, tones: [57, 60, 64] }, // Am
+    { bass: 41, tones: [53, 57, 60] }, // F
+    { bass: 48, tones: [60, 64, 67] }, // C
+    { bass: 43, tones: [55, 59, 62] }  // G
+  ],
+  _bgmBassPattern: [0, null, 0, null, 12, null, 0, null, 0, null, 12, null, 7, null, 12, null],
+  _bgmArpPattern: [0, null, 1, 2, null, 1, 0, null, 2, null, 3, 2, null, 1, 2, null],
+  _bgmTempo: 112,
+  _bgmSteps: 64,
+  _bgmChordSteps: 16,
+
+  playBGM() {
+    this._bgmWanted = true;
+    this.resume();
+    this._startBgmScheduler();
+  },
+
+  stopBGM() {
+    this._bgmWanted = false;
+    this._stopBgmScheduler();
+  },
+
+  _canScheduleBgm() {
+    return !!(this.enabled && this.ctx && this.ctx.state === 'running' && this._bgmWanted && !this.muted && this.bgmBus);
+  },
+
+  _startBgmScheduler() {
+    if (!this._canScheduleBgm() || this._bgmTimer !== null) return;
+    try {
+      this._bgmSession = this.ctx.createGain();
+      this._bgmSession.gain.value = 1;
+      this._bgmSession.connect(this.bgmBus);
+    } catch (e) {
+      this._bgmSession = null;
+      return;
+    }
+    this._bgmStep = 0;
+    this._bgmNextTime = this.ctx.currentTime + 0.08;
+    this._bgmTimer = setInterval(() => this._bgmTick(), 25);
+    this._bgmTick();
+  },
+
+  _stopBgmScheduler() {
+    if (this._bgmTimer !== null) {
+      clearInterval(this._bgmTimer);
+      this._bgmTimer = null;
+    }
+    if (this._bgmSession && this.ctx) {
+      const session = this._bgmSession;
+      this._bgmSession = null;
+      const now = this.ctx.currentTime;
+      try {
+        const g = session.gain;
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(Math.max(0.0001, g.value), now);
+        g.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      } catch (e) { /* ignore */ }
+      setTimeout(() => { try { session.disconnect(); } catch (e) { /* ignore */ } }, 500);
+    }
+  },
+
+  _bgmTick() {
+    if (!this.ctx || !this._bgmSession) return;
+    const ctx = this.ctx;
+    const stepDur = 60 / this._bgmTempo / 4;
+    if (this._bgmNextTime < ctx.currentTime - 0.3) this._bgmNextTime = ctx.currentTime + 0.05;
+    let guard = 0;
+    while (this._bgmNextTime < ctx.currentTime + 0.15 && guard++ < 8) {
+      this._scheduleBgmStep(this._bgmStep, this._bgmNextTime, stepDur);
+      this._bgmNextTime += stepDur;
+      this._bgmStep = (this._bgmStep + 1) % this._bgmSteps;
+    }
+  },
+
+  _scheduleBgmStep(step, time, stepDur) {
+    const bus = this._bgmSession;
+    if (!bus) return;
+    const bar = Math.floor(step / this._bgmChordSteps) % this._bgmBars.length;
+    const s = step % this._bgmChordSteps;
+    const chord = this._bgmBars[bar];
+
+    // Warm synth pad at the start of every bar
+    if (s === 0) {
+      const padDur = stepDur * this._bgmChordSteps * 1.02;
+      for (let i = 0; i < chord.tones.length; i++) {
+        const m = chord.tones[i];
+        this._tone(time, { type: 'triangle', freq: this._midi(m), detune: -4, duration: padDur, volume: 0.05, attack: 0.55, bus, filterType: 'lowpass', filterFreq: 900, q: 0.5 });
+        this._tone(time, { type: 'sine', freq: this._midi(m + 12), detune: 5, duration: padDur, volume: 0.022, attack: 0.7, bus });
+      }
+    }
+
+    // Pulsing bass
+    const bassOff = this._bgmBassPattern[s];
+    if (bassOff !== null && bassOff !== undefined) {
+      const f = this._midi(chord.bass + bassOff);
+      this._tone(time, { type: 'sawtooth', freq: f, duration: stepDur * 1.7, volume: 0.22, attack: 0.008, bus, filterType: 'lowpass', filterFreq: 520, q: 1.2 });
+      this._tone(time, { type: 'sine', freq: f / 2, duration: stepDur * 1.5, volume: 0.16, attack: 0.008, bus });
+    }
+
+    // Arpeggio lead with a soft echo
+    const arpIdx = this._bgmArpPattern[s];
+    if (arpIdx !== null && arpIdx !== undefined) {
+      const arpNotes = [chord.tones[0] + 12, chord.tones[1] + 12, chord.tones[2] + 12, chord.tones[0] + 24];
+      const f = this._midi(arpNotes[arpIdx]);
+      this._tone(time, { type: 'triangle', freq: f, duration: stepDur * 1.5, volume: 0.09, attack: 0.004, bus });
+      this._tone(time, { type: 'square', freq: f * 2, duration: stepDur * 0.8, volume: 0.018, attack: 0.003, bus, filterType: 'lowpass', filterFreq: 1800 });
+      if (s <= 12) {
+        this._tone(time + stepDur * 3, { type: 'triangle', freq: f, duration: stepDur * 1.4, volume: 0.035, attack: 0.004, bus });
+      }
+    }
+
+    // Drums
+    if (s === 0 || s === 8) this._tone(time, { type: 'sine', freq: 140, freqEnd: 42, duration: 0.22, volume: 0.34, attack: 0.002, bus });
+    else if (s === 6 || s === 14) this._tone(time, { type: 'sine', freq: 130, freqEnd: 44, duration: 0.18, volume: 0.16, attack: 0.002, bus });
+
+    if (s === 4 || s === 12) {
+      this._noise(time, { duration: 0.13, volume: 0.07, filterType: 'bandpass', freq: 1800, q: 0.8, bus });
+      this._tone(time, { type: 'triangle', freq: 190, freqEnd: 120, duration: 0.08, volume: 0.06, attack: 0.002, bus });
+    }
+
+    if (s % 2 === 0) {
+      this._noise(time, { duration: 0.035, volume: s % 4 === 2 ? 0.03 : 0.022, filterType: 'highpass', freq: 6500, q: 0.7, bus });
+    }
+
+    if (step === 0) {
+      this._noise(time, { duration: 0.6, volume: 0.04, filterType: 'highpass', freq: 4000, q: 0.7, bus, attack: 0.01 });
+    }
+  }
 };
 </script>
 
@@ -3505,6 +4194,9 @@ const Loop = {
 
   _loop(timestamp) {
     if (!this.running) return;
+
+    // Keep BGM in sync with the game state
+    AudioSystem.syncGameState(GameState);
 
     let dt = (timestamp - this.lastTime) / 1000;
     this.lastTime = timestamp;
@@ -3559,10 +4251,12 @@ const Loop = {
       if (PlayerSystem.laserCooldown <= 0) {
         PlayerSystem.laserCooldown = CONFIG.POWERUP_LASER_INTERVAL;
         // Fire based on level
+        let laserFired = false;
         for (let i = 0; i < level; i++) {
           const offsetX = (i - (level - 1) / 2) * 20;
-          LaserSystem.fire(PlayerSystem.x + offsetX, PlayerSystem.y);
+          if (LaserSystem.fire(PlayerSystem.x + offsetX, PlayerSystem.y)) laserFired = true;
         }
+        if (laserFired) AudioSystem.playLaser();
       }
     } else if (PlayerSystem.shipType === 'MISSILE' && PlayerSystem.active) {
       const level = PlayerSystem.weaponLevel;
@@ -3573,6 +4267,7 @@ const Loop = {
           const offsetX = (i - (level - 1) / 2) * 15;
           MissileSystem.spawn(PlayerSystem.x + offsetX, PlayerSystem.y - PlayerSystem.height / 2);
         }
+        AudioSystem.playMissile();
       }
     } else if (PlayerSystem.shipType === 'COMPANION' && PlayerSystem.active) {
       // Update companion positions
@@ -3594,7 +4289,7 @@ const Loop = {
     if (PlayerSystem.laserTimer > 0 && PlayerSystem.active) {
       if (PlayerSystem.laserCooldown <= 0) {
         PlayerSystem.laserCooldown = CONFIG.POWERUP_LASER_INTERVAL;
-        LaserSystem.fire(PlayerSystem.x, PlayerSystem.y);
+        if (LaserSystem.fire(PlayerSystem.x, PlayerSystem.y)) AudioSystem.playLaser();
       }
     }
 
@@ -3603,6 +4298,7 @@ const Loop = {
       if (PlayerSystem.missileCooldown <= 0) {
         PlayerSystem.missileCooldown = CONFIG.POWERUP_MISSILE_INTERVAL;
         MissileSystem.spawn(PlayerSystem.x, PlayerSystem.y - PlayerSystem.height / 2);
+        AudioSystem.playMissile();
       }
     }
   },
@@ -3670,9 +4366,19 @@ const GameCore = {
 
     // Keyboard pause/resume
     window.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyM' && !e.repeat) {
+        UISystem._toggleMute();
+      }
       if (e.code === 'Escape') {
-        if (GameState === 'PLAYING') GameState = 'PAUSE';
-        else if (GameState === 'PAUSE') GameState = 'PLAYING';
+        if (GameState === 'PLAYING') {
+          AudioSystem.playPause();
+          GameState = 'PAUSE';
+          AudioSystem.syncGameState(GameState);
+        } else if (GameState === 'PAUSE') {
+          AudioSystem.playClick();
+          GameState = 'PLAYING';
+          AudioSystem.syncGameState(GameState);
+        }
       }
       if (e.code === 'Enter' || e.code === 'Space') {
         if (GameState === 'MENU') {
@@ -3684,9 +4390,10 @@ const GameCore = {
       AudioSystem.resume();
     });
 
-    // Resume audio on touch
-    window.addEventListener('touchstart', () => AudioSystem.resume(), { once: true });
-    window.addEventListener('mousedown', () => AudioSystem.resume(), { once: true });
+    // Resume audio on every user gesture (autoplay policy)
+    window.addEventListener('touchstart', () => AudioSystem.resume(), { passive: true });
+    window.addEventListener('mousedown', () => AudioSystem.resume());
+    window.addEventListener('pointerdown', () => AudioSystem.resume(), { passive: true });
 
     Loop.start();
   }
