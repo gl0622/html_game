@@ -272,7 +272,7 @@ html, body {
 }
 #subtitle {
   color: var(--paper);
-  font-size: clamp(16px, 2.3vw, 26px);
+  font-size: clamp(24px, 3.45vw, 39px);
   letter-spacing: .14em;
   line-height: 1.75;
   text-align: center;
@@ -283,7 +283,7 @@ html, body {
 #subtitle.hidden { opacity: 0; }
 #subtitle.style-quote {
   color: #e9dcb4;
-  font-size: clamp(17px, 2.5vw, 28px);
+  font-size: clamp(26px, 3.75vw, 42px);
   letter-spacing: .18em;
 }
 #subtitle.style-voice {
